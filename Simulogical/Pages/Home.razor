@@ -1,0 +1,13 @@
+﻿   @page "/"
+   @inject IJSRuntime JS
+
+<h3>Home</h3>
+<button @onclick="CallTestMethod">Call TestMethod</button>
+
+@code {
+    private async Task CallTestMethod()
+    {
+        var result = await JS.InvokeAsync<string>("callTestMethod");
+        Console.WriteLine(result);
+    }
+   }
