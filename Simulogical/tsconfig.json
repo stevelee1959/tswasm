@@ -12,5 +12,9 @@
   },
   "exclude": [
     "node_modules"
+  ],
+  "include": [
+    "wwwroot/**/*.ts",
+    "wwwroot/global.d.ts"
   ]
 }
