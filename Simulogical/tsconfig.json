@@ -14,7 +14,7 @@
     "node_modules"
   ],
   "include": [
-    "wwwroot/**/*.ts",
-    "wwwroot/global.d.ts"
+    "wwwroot/src/**/*.ts",
+    "wwwroot/src/global.d.ts"
   ]
 }
