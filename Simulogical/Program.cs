@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.JSInterop;
 using Simulogical.Wasm;
 
@@ -10,13 +9,13 @@ namespace Simulogical
     {
         public static async Task Main(string[] args)
         {
-            var builder = WebAssemblyHostBuilder.CreateDefault(args);
+            WebAssemblyHostBuilder builder = WebAssemblyHostBuilder.CreateDefault(args);
             builder.RootComponents.Add<HeadOutlet>("head::after");
 
             builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
-            var host = builder.Build();
-            var jsRuntime = host.Services.GetRequiredService<IJSRuntime>();
+            WebAssemblyHost host = builder.Build();
+            IJSRuntime jsRuntime = host.Services.GetRequiredService<IJSRuntime>();
 
             Application.RegisterDotNetObject(jsRuntime);
 

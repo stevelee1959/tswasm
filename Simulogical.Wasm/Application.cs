@@ -1,5 +1,5 @@
 ﻿using Microsoft.JSInterop;
-using System.Threading.Tasks;
+using System.Reflection;
 
 namespace Simulogical.Wasm
 {
@@ -19,6 +19,7 @@ namespace Simulogical.Wasm
         private string _property1;
 
         private bool IgnorePropertyChanged { get; set; }
+
         public string Property1
         {
             get => _property1;
@@ -47,7 +48,8 @@ namespace Simulogical.Wasm
         [JSInvokable]
         public Task SetProperty(string propertyName, string value)
         {
-            var property = GetType().GetProperty(propertyName);
+            PropertyInfo property = GetType().GetProperty(propertyName);
+
             if (property != null && property.PropertyType == typeof(string))
             {
                 try
@@ -67,7 +69,8 @@ namespace Simulogical.Wasm
         [JSInvokable]
         public Task<string> GetProperty(string propertyName)
         {
-            var property = GetType().GetProperty(propertyName);
+            PropertyInfo property = GetType().GetProperty(propertyName);
+
             if (property != null && property.PropertyType == typeof(string))
             {
                 return Task.FromResult((string)property.GetValue(this));
@@ -90,5 +93,3 @@ namespace Simulogical.Wasm
         }
     }
 }
-
-

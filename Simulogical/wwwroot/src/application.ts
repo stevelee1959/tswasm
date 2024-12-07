@@ -62,7 +62,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.log(result3);
 
     appProxy.Property1 = "blah";
-
 });
 
 window.registerDotNetObject = function (dotNetObject: any) {
