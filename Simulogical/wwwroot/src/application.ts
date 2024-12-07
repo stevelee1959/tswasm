@@ -1,17 +1,14 @@
-﻿// application.ts
-
-// Ensure the global declarations are included
+﻿// Ensure the global declarations are included
 /// <reference path="./global.d.ts" />
 
-async function waitForWasmInitialization() {
-
+async function waitForInitialization() {
     window.callPost = async function () {
         const result = await DotNet.invokeMethodAsync('Simulogical.Wasm', 'Ready');
         console.log(result);
         return result;
     }
 
-    let ok:boolean = false;
+    let ok: boolean = false;
 
     while (!ok) {
         try {
@@ -19,34 +16,61 @@ async function waitForWasmInitialization() {
             const result = await window.callPost();
             console.log(result);
             ok = true;
-        }
-        catch {
+        } catch {
         }
     }
 }
 
-interface IApplication {
-    Post: () => Promise<boolean>;
-    Method1: () => Promise<string>;
+class Application {
+    [key: string]: any; // Add index signature
+
+    constructor() {
+        return new Proxy(this, {
+            get: (target, prop, receiver) => {
+                if (typeof prop === 'string' && !(prop in target)) {
+                    return async (...args: any[]) => {
+                        return await window.dotNetObject.invokeMethodAsync(prop, ...args);
+                    };
+                }
+                return Reflect.get(target, prop, receiver);
+            },
+            set: (target, prop, value) => {
+                if (typeof prop === 'string') {
+                    window.dotNetObject.invokeMethodAsync('SetProperty', prop, value);
+                }
+                return Reflect.set(target, prop, value);
+            }
+        });
+    }
+
+    async syncProperty(prop: string) {
+        const value = await window.dotNetObject.invokeMethodAsync('GetProperty', prop);
+        this[prop] = value;
+    }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-    await waitForWasmInitialization();
+    await waitForInitialization();
 
-    const result2 = await applicationProxy.Method1();
+    const appProxy = new Application();
+    window.appProxy = appProxy; // Set global reference
+    await appProxy.syncProperty('Property1'); // Sync initial value of Property1
+
+    const result2 = await appProxy.Method1();
     console.log(result2);
+    const result3 = await appProxy.Method2();
+    console.log(result3);
+
+    appProxy.Property1 = "blah";
+
 });
 
 window.registerDotNetObject = function (dotNetObject: any) {
     window.dotNetObject = dotNetObject;
 };
 
-const applicationProxy: IApplication = new Proxy({}, {
-    get: function (target, prop) {
-        return async function (...args: any[]) {
-            return await window.dotNetObject.invokeMethodAsync(prop as string, ...args);
-        };
+window.dotNetObjectPropertyChanged = function (propertyName: string, value: string) {
+    if (window.appProxy) {
+        window.appProxy[propertyName] = value;
     }
-}) as IApplication;
-
-
+};
