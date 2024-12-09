@@ -1,0 +1,48 @@
+﻿.menu {
+    display: none;
+    position: absolute;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    font-size: 0.875em; /* Set font size explicitly */
+}
+
+.contextmenu-item {
+    display: flex;
+    align-items: center;
+    padding: 2px 4px;
+    cursor: pointer;
+    position: relative;
+}
+
+    .contextmenu-item[data-enabled="false"] {
+        color: grey;
+        cursor: not-allowed;
+    }
+
+    .contextmenu-item[data-enabled="true"]:hover {
+        background-color: #e0e0e0;
+    }
+
+.icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-text {
+    flex-grow: 1;
+    white-space: nowrap; /* Prevent text from wrapping */
+}
+
+.contextmenu-item:hover > .menu {
+    display: block;
+    top: 0;
+    left: 100%;
+    margin-left: 1px;
+}

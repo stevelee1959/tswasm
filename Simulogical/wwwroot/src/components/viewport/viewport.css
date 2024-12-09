@@ -1,0 +1,46 @@
+﻿.window {
+    display: grid;
+    grid-template-rows: 20px auto;
+    grid-template-columns: 20px auto;
+    grid-template-areas:
+        "filler top-ruler"
+        "left-ruler window-view";
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #B4B4B4;
+    position: relative;
+}
+
+.filler {
+    grid-area: filler;
+}
+
+.top-ruler {
+    grid-area: top-ruler;
+    background-color: #99ccff; /* Light blue background for the top ruler */
+    position: absolute; /* Ensure absolute positioning */
+}
+
+.left-ruler {
+    grid-area: left-ruler;
+    background-color: #99ff99; /* Light green background for the left ruler */
+    position: absolute; /* Ensure absolute positioning */
+}
+
+.window-view {
+    grid-area: window-view;
+    overflow: auto;
+    position: relative;
+}
+
+.view {
+    width: 100%;
+    height: 100%;
+    background-color: #c0c0c0; /* Darker gray background for the view */
+    position: absolute;
+    overflow: hidden; /* Hide scrollbars */
+    transition: width 0.2s ease, height 0.2s ease, top 0.2s ease, left 0.2s ease, transform 0.2s ease;
+}
+
+
