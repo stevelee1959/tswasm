@@ -1,4 +1,4 @@
-import { BaseComponent } from '../BaseComponent/BaseComponent.js';
+import { BaseComponent } from '../basecomponent/basecomponent.js';
 export class TrackBar extends BaseComponent {
     constructor() {
         super();
@@ -107,4 +107,4 @@ export class TrackBar extends BaseComponent {
     }
 }
 customElements.define('app-trackbar', TrackBar);
-//# sourceMappingURL=TrackBar.js.map
+//# sourceMappingURL=trackbar.js.map

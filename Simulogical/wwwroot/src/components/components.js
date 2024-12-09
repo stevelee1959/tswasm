@@ -1,14 +1,10 @@
 // Import all component modules to ensure they are loaded and defined
-import './RibbonBar/RibbonBar.js';
-import './Default/Default.js';
-import './Dropdown/Dropdown.js';
-import './Label/Label.js';
-import './Viewport/Viewport.js';
-import './TrackBar/TrackBar.js';
-import './Surface/Surface.js';
-import './Shape/Shape.js';
-import './ContextMenu/ContextMenu.js';
-import { Viewport } from './Viewport/Viewport.js';
+import './default/default.js';
+import './viewport/viewport.js';
+import './trackbar/trackbar.js';
+import './surface/surface.js';
+import './contextmenu/contextmenu.js';
+import { Viewport } from './viewport/viewport.js';
 export function start() {
     // Add listener for trackbar value change
     const trackbar = document.querySelector('app-trackbar');

@@ -3,7 +3,7 @@ import { MeasurementUtils } from '../../viewport/measurementutils.js';
 
 export class Bezier extends BaseShape {
     static get observedAttributes() {
-        return ['x1', 'y1', 'x2', 'y2', 'x3', 'y3', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
+        return [...BaseShape.observedAttributes, 'x1', 'y1', 'x2', 'y2', 'x3', 'y3', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
 
     connectedCallback() {

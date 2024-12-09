@@ -1,4 +1,4 @@
-﻿import { BaseComponent } from '../BaseComponent/BaseComponent.js';
+﻿import { BaseComponent } from '../basecomponent/basecomponent.js';
 
 export class ContextMenu extends BaseComponent {
     private menu: HTMLElement | null = null;

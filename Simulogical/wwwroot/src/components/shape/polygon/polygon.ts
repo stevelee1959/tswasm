@@ -1,26 +1,14 @@
-﻿import { BaseShape } from '../BaseShape/BaseShape.js';
-import { PolygonShape } from '../Shape/Shapes/PolygonShape.js';
-import { Shape } from '../Shape/Shape.js';
-import { MeasurementUtils } from '../Viewport/MeasurementUtils.js';
+﻿import { BaseShape } from '../baseshape/baseshape.js';
+import { MeasurementUtils } from '../../viewport/measurementutils.js';
 
 export class Polygon extends BaseShape {
     static get observedAttributes() {
-        return ['points', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width', 'fill'];
+        return [...BaseShape.observedAttributes, 'points'];
     }
 
     connectedCallback() {
         super.connectedCallback();
         this.updateFromCSS();
-    }
-
-    protected createShape() {
-        const params: { [key: string]: string } = {
-            points: this.getAttribute('points') || '',
-            stroke: this.getAttribute('stroke') || '',
-            'stroke-width': this.getAttribute('stroke-width') || '0',
-            fill: this.getAttribute('fill') || ''
-        };
-        this.shape = new PolygonShape(params);
     }
 
     get points(): string {
@@ -31,27 +19,26 @@ export class Polygon extends BaseShape {
         this.setAttribute('points', value);
     }
 
-    get mmX(): number {
-        return (this.shape as PolygonShape).mmX;
-    }
-
-    get mmY(): number {
-        return (this.shape as PolygonShape).mmY;
-    }
-
-    public move(dx: number, dy: number) {
-        if (this.shape) {
-            (this.shape as PolygonShape).updateOffset(dx, dy);
-        }
-    }
-
     protected updateFromCSS() {
         super.updateFromCSS();
         const style = getComputedStyle(this);
-        this.points = Shape.getCSSValue({
+        this.points = this.getCSSValue({
             '--points': style.getPropertyValue('--points'),
             item: this.points
         });
+    }
+
+    protected render() {
+        this.ctx.moveTo(MeasurementUtils.parseMeasurement(this.points[0]), MeasurementUtils.parseMeasurement(this.points[1]));
+   //     this.points.slice(2).forEach(point => {
+    //        ctx.lineTo(point.x * point.xUnit, point.y * point.yUnit);
+    //    });
+        this.ctx.closePath();
+    }
+
+    public move(dx: number, dy: number) {
+        this.mmX += dx;
+        this.mmY += dy;
     }
 }
 

@@ -1,12 +1,11 @@
-import { Viewport } from '../Viewport/Viewport.js';
-import { Shape } from '../Shape/Shape.js';
-import { Rect } from '../Rect/Rect.js';
-import { Circle } from '../Circle/Circle.js';
-import { Bezier } from '../Bezier/Bezier.js';
-import { Arc } from '../Arc/Arc.js';
-import { Line } from '../Line/Line.js';
-import { Ellipse } from '../Ellipse/Ellipse.js';
-import { Polygon } from '../Polygon/Polygon.js';
+import { Viewport } from '../viewport/viewport.js';
+import { Rect } from '../shape/rect/rect.js';
+import { Circle } from '../shape/circle/circle.js';
+import { Bezier } from '../shape/bezier/bezier.js';
+import { Arc } from '../shape/arc/arc.js';
+import { Line } from '../shape/line/line.js';
+import { Ellipse } from '../shape/ellipse/ellipse.js';
+import { Polygon } from '../shape/polygon/polygon.js';
 export class Surface extends Viewport {
     constructor() {
         super();
@@ -114,7 +113,7 @@ export class Surface extends Viewport {
                 this.offscreenCtx.rotate(shape.rotate * Math.PI / 180);
                 this.offscreenCtx.translate(-shape.mmX, -shape.mmY);
                 this.beginDrawShape(this.offscreenCtx, shape);
-                shape.updateShapes(this.offscreenCtx);
+                //shape.updateShapes(this.offscreenCtx);
                 this.endDrawShape(this.offscreenCtx, shape);
                 this.offscreenCtx.restore();
             }
@@ -133,7 +132,7 @@ export class Surface extends Viewport {
         // Stub function for ending drawing a shape 
     }
     isShapeInstance(el) {
-        return [Shape, Rect, Circle, Bezier, Arc, Line, Ellipse, Polygon].some(cls => el instanceof cls);
+        return [Rect, Circle, Bezier, Arc, Line, Ellipse, Polygon].some(cls => el instanceof cls);
     }
     addEventListeners() {
         this.addEventListener('mousemove', this.handleEvent.bind(this));
@@ -288,4 +287,4 @@ export class Surface extends Viewport {
     }
 }
 customElements.define('app-surface', Surface);
-//# sourceMappingURL=Surface.js.map
+//# sourceMappingURL=surface.js.map

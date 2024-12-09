@@ -1,31 +1,31 @@
-import { BaseShape } from '../BaseShape/BaseShape.js';
-import { Shape } from '../Shape/Shape.js';
-export class FilledShape extends BaseShape {
+import { FilledShape } from '../filledshape/filledshape.js';
+export class LineShape extends FilledShape {
     static get observedAttributes() {
-        return [...BaseShape.observedAttributes, 'fill'];
+        return [...FilledShape.observedAttributes, 'line-cap'];
     }
-    get fill() {
-        return this.getAttribute('fill');
+    get lineCap() {
+        return this.getAttribute('line-cap');
     }
-    set fill(value) {
+    set lineCap(value) {
         if (value) {
-            this.setAttribute('fill', value);
+            this.setAttribute('line-cap', value);
         }
         else {
-            this.removeAttribute('fill');
-        }
-        if (this.shape) {
-            this.shape.fill = value || '';
+            this.removeAttribute('line-cap');
         }
     }
     updateFromCSS() {
         super.updateFromCSS();
         const style = getComputedStyle(this);
-        this.fill = Shape.getCSSValue({
-            fill: style.fill,
-            backgroundColor: style.backgroundColor,
-            item: this.fill
+        this.lineCap = this.getCSSValue({
+            lineCap: style.strokeLinecap,
+            item: this.lineCap
         });
     }
+    setLineStyle(ctx) {
+        if (this.lineCap) {
+            ctx.lineCap = this.lineCap;
+        }
+    }
 }
-//# sourceMappingURL=FilledShape.js.map
+//# sourceMappingURL=linesshape.js.map

@@ -1,5 +1,4 @@
-import { BaseShape } from '../BaseShape/BaseShape.js';
-import { Shape } from '../Shape/Shape.js';
+import { BaseShape } from '../baseshape/baseshape.js';
 export class FilledShape extends BaseShape {
     static get observedAttributes() {
         return [...BaseShape.observedAttributes, 'fill'];
@@ -14,18 +13,20 @@ export class FilledShape extends BaseShape {
         else {
             this.removeAttribute('fill');
         }
-        if (this.shape) {
-            this.shape.fill = value || '';
-        }
     }
     updateFromCSS() {
         super.updateFromCSS();
         const style = getComputedStyle(this);
-        this.fill = Shape.getCSSValue({
+        this.fill = this.getCSSValue({
             fill: style.fill,
             backgroundColor: style.backgroundColor,
             item: this.fill
         });
     }
+    setFillStyle(ctx) {
+        if (this.fill) {
+            ctx.fillStyle = this.fill;
+        }
+    }
 }
-//# sourceMappingURL=FilledShape.js.map
+//# sourceMappingURL=filledshape.js.map

@@ -4,7 +4,7 @@ import { MeasurementUtils } from '../../viewport/measurementutils.js';
 
 export class Circle extends FilledShape {
     static get observedAttributes() {
-        return ['cx', 'cy', 'radius', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
+        return [...FilledShape.observedAttributes, 'cx', 'cy', 'radius', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
 
     connectedCallback() {

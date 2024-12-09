@@ -138,4 +138,4 @@ export class BaseComponent extends HTMLElement {
         this.pendingAttributeChanges = [];
     }
 }
-//# sourceMappingURL=BaseComponent.js.map
+//# sourceMappingURL=basecomponent.js.map

@@ -1,11 +1,10 @@
-﻿import { FilledShape } from '../FilledShape/FilledShape.js';
-import { EllipseShape } from '../Shape/Shapes/EllipseShape.js';
-import { Shape } from '../Shape/Shape.js';
-import { MeasurementUtils } from '../Viewport/MeasurementUtils.js';
+﻿import { FilledShape } from '../filledshape/filledshape.js';
+
+import { MeasurementUtils } from '../../viewport/measurementutils.js';
 
 export class Ellipse extends FilledShape {
     static get observedAttributes() {
-        return [...FilledShape.observedAttributes, 'cx', 'cy', 'rx', 'ry'];
+        return [...FilledShape.observedAttributes, 'cx', 'cy', 'radius-x', 'radius-y', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
 
     connectedCallback() {
@@ -13,149 +12,186 @@ export class Ellipse extends FilledShape {
         this.updateFromCSS();
     }
 
-    protected createShape() {
-        const params: { [key: string]: string } = {
-            cx: this.getAttribute('cx') || '0',
-            cy: this.getAttribute('cy') || '0',
-            rx: this.getAttribute('rx') || '0',
-            ry: this.getAttribute('ry') || '0',
-            stroke: this.getAttribute('stroke') || '',
-            'stroke-width': this.getAttribute('stroke-width') || '0',
-            fill: this.getAttribute('fill') || ''
-        };
-        this.shape = new EllipseShape(params);
+    get mmx() {
+        return super.mmX;
     }
 
-    get cx(): number {
-        return this.shape ? this.shape.cx! : 0;
-    }
-
-    set cx(value: number) {
-        if (this.shape) {
-            this.shape.cx = value;
+    set mmX(value: number) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('cx', `${value}${MeasurementUtils.getUnitFromFactor(this.cxUnit)}`);
+
+        super.mmX = value;
+        this.ignoreUpdate = true;
+        this.cx = MeasurementUtils.updateFromMM(this.cx, value);
+        this.ignoreUpdate = false;
     }
 
-    get cy(): number {
-        return this.shape ? this.shape.cy! : 0;
+    get mmY() {
+        return super.mmY;
     }
 
-    set cy(value: number) {
-        if (this.shape) {
-            this.shape.cy = value;
+    set mmY(value: number) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('cy', `${value}${MeasurementUtils.getUnitFromFactor(this.cyUnit)}`);
+
+        super.mmY = value;
+        this.ignoreUpdate = true;
+        this.cy = MeasurementUtils.updateFromMM(this.cy, value);
+        this.ignoreUpdate = false;
     }
 
-    get cxUnit(): number {
-        return this.shape ? this.shape.cxUnit! : 1;
+    get cx(): string | null {
+        return this.getAttribute('cx') || '0mm';
     }
 
-    set cxUnit(value: number) {
-        if (this.shape) {
-            this.shape.cxUnit = value;
+    set cx(value: string) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('cx', `${this.cx}${MeasurementUtils.getUnitFromFactor(value)}`);
-    }
 
-    get cyUnit(): number {
-        return this.shape ? this.shape.cyUnit! : 1;
-    }
-
-    set cyUnit(value: number) {
-        if (this.shape) {
-            this.shape.cyUnit = value;
+        if (value) {
+            this.setAttribute('cx', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('cx');
         }
-        this.setAttribute('cy', `${this.cy}${MeasurementUtils.getUnitFromFactor(value)}`);
-    }
-
-    get rx(): number {
-        return this.shape ? (this.shape as EllipseShape).rx! : 0;
-    }
-
-    set rx(value: number) {
-        if (this.shape) {
-            (this.shape as EllipseShape).rx = value;
+        if (this.ctx) {
+            this.draw(this.ctx);
         }
-        this.setAttribute('rx', `${value}${MeasurementUtils.getUnitFromFactor(this.rxUnit)}`);
     }
 
-    get rxUnit(): number {
-        return this.shape ? (this.shape as EllipseShape).rxUnit! : 1;
+    get cy(): string | null {
+        return this.getAttribute('cy') || '0mm';
     }
 
-    set rxUnit(value: number) {
-        if (this.shape) {
-            (this.shape as EllipseShape).rxUnit = value;
+    set cy(value: string) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('rx', `${this.rx}${MeasurementUtils.getUnitFromFactor(value)}`);
-    }
 
-    get ry(): number {
-        return this.shape ? (this.shape as EllipseShape).ry! : 0;
-    }
-
-    set ry(value: number) {
-        if (this.shape) {
-            (this.shape as EllipseShape).ry = value;
+        if (value) {
+            this.setAttribute('cy', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('cy');
         }
-        this.setAttribute('ry', `${value}${MeasurementUtils.getUnitFromFactor(this.ryUnit)}`);
-    }
-
-    get ryUnit(): number {
-        return this.shape ? (this.shape as EllipseShape).ryUnit! : 1;
-    }
-
-    set ryUnit(value: number) {
-        if (this.shape) {
-            (this.shape as EllipseShape).ryUnit = value;
+        if (this.ctx) {
+            this.draw(this.ctx);
         }
-        this.setAttribute('ry', `${this.ry}${MeasurementUtils.getUnitFromFactor(value)}`);
     }
 
-    get mmX(): number {
-        return (this.shape as EllipseShape).mmX;
+    get radiusX(): string | null {
+        return this.getAttribute('radius-x') || '0mm';
     }
 
-    get mmY(): number {
-        return (this.shape as EllipseShape).mmY;
+    set radiusX(value: string) {
+        if (value) {
+            this.setAttribute('radius-x', value);
+        } else {
+            this.removeAttribute('radius-x');
+        }
+        if (this.ctx) {
+            this.draw(this.ctx);
+        }
+    }
+
+    get radiusY(): string | null {
+        return this.getAttribute('radius-y') || '0mm';
+    }
+
+    set radiusY(value: string) {
+        if (value) {
+            this.setAttribute('radius-y', value);
+        } else {
+            this.removeAttribute('radius-y');
+        }
+        if (this.ctx) {
+            this.draw(this.ctx);
+        }
+    }
+
+    get startAngle(): number {
+        return Number(this.getAttribute('start-angle')) || 0;
+    }
+
+    set startAngle(value: number) {
+        this.setAttribute('start-angle', value.toString());
+        if (this.ctx) {
+            this.draw(this.ctx);
+        }
+    }
+
+    get endAngle(): number {
+        return Number(this.getAttribute('end-angle')) || 0;
+    }
+
+    set endAngle(value: number) {
+        this.setAttribute('end-angle', value.toString());
+        if (this.ctx) {
+            this.draw(this.ctx);
+        }
     }
 
     protected updateFromCSS() {
+
         super.updateFromCSS();
+
         const style = getComputedStyle(this);
         const cxValue = style.getPropertyValue('--cx');
         const cyValue = style.getPropertyValue('--cy');
-        const rxValue = style.getPropertyValue('--rx');
-        const ryValue = style.getPropertyValue('--ry');
+        const radiusX = style.getPropertyValue('--radius-x');
+        const radiusY = style.getPropertyValue('--radius-y');
+        const startAngle = style.getPropertyValue('--start-angle');
+        const endAngle = style.getPropertyValue('--end-angle');
 
         if (cxValue) {
-            this.cx = MeasurementUtils.parseMeasurement(cxValue);
-            this.cxUnit = MeasurementUtils.getUnitFactor(cxValue);
+            this.cx = cxValue;
         }
 
         if (cyValue) {
-            this.cy = MeasurementUtils.parseMeasurement(cyValue);
-            this.cyUnit = MeasurementUtils.getUnitFactor(cyValue);
+            this.cy = cyValue;
         }
 
-        if (rxValue) {
-            this.rx = MeasurementUtils.parseMeasurement(rxValue);
-            this.rxUnit = MeasurementUtils.getUnitFactor(rxValue);
+        if (radiusX) {
+            this.radiusX = radiusX;
         }
 
-        if (ryValue) {
-            this.ry = MeasurementUtils.parseMeasurement(ryValue);
-            this.ryUnit = MeasurementUtils.getUnitFactor(ryValue);
+        if (radiusY) {
+            this.radiusY = radiusY;
         }
+
+        if (startAngle) {
+            this.startAngle = Number(startAngle) || 0;
+        }
+
+        if (endAngle) {
+            this.endAngle = Number(endAngle) || 0;
+        }
+
+    }
+
+    protected render() {
+        this.ctx.ellipse(
+            MeasurementUtils.parseMeasurement(this.cx),
+            MeasurementUtils.parseMeasurement(this.cy),
+            MeasurementUtils.parseMeasurement(this.radiusX),
+            MeasurementUtils.parseMeasurement(this.radiusY),
+            0,
+            0,
+            2 * Math.PI
+        );
     }
 
     public move(dx: number, dy: number) {
-        if (this.shape) {
-            (this.shape as EllipseShape).updateOffset(dx, dy);
-        }
+        this.mmX += dx;
+        this.mmY += dy;
     }
-}
 
+}
 customElements.define('app-ellipse', Ellipse);

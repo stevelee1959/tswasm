@@ -1,4 +1,4 @@
-import { BaseComponent } from '../BaseComponent/BaseComponent.js';
+import { BaseComponent } from '../basecomponent/basecomponent.js';
 export class Default extends BaseComponent {
     constructor() {
         super();
@@ -8,4 +8,4 @@ export class Default extends BaseComponent {
     }
 }
 customElements.define('app-default', Default);
-//# sourceMappingURL=Default.js.map
+//# sourceMappingURL=default.js.map

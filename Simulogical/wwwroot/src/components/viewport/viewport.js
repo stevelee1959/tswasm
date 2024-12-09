@@ -1,6 +1,6 @@
-import { BaseComponent } from '../BaseComponent/BaseComponent.js';
-import { Ruler } from './Ruler.js';
-import { MeasurementUtils } from './MeasurementUtils.js';
+import { BaseComponent } from '../basecomponent/basecomponent.js';
+import { Ruler } from './ruler.js';
+import { MeasurementUtils } from './measurementutils.js';
 export class Viewport extends BaseComponent {
     constructor() {
         super();
@@ -211,4 +211,4 @@ export class Viewport extends BaseComponent {
 }
 Viewport.RULER = 20;
 customElements.define('app-viewport', Viewport);
-//# sourceMappingURL=Viewport.js.map
+//# sourceMappingURL=viewport.js.map

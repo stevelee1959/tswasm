@@ -138,7 +138,7 @@ export class Surface extends Viewport {
                 this.offscreenCtx.rotate(shape.rotate * Math.PI / 180);
                 this.offscreenCtx.translate(-shape.mmX, -shape.mmY);
                 this.beginDrawShape(this.offscreenCtx, shape);
-                shape.updateShapes(this.offscreenCtx);
+                //shape.updateShapes(this.offscreenCtx);
                 this.endDrawShape(this.offscreenCtx, shape);
                 this.offscreenCtx.restore();
             }

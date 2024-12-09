@@ -1,11 +1,9 @@
-﻿import { BaseShape } from '../BaseShape/BaseShape.js';
-import { LineShape } from '../Shape/Shapes/LineShape.js';
-import { Shape } from '../Shape/Shape.js';
-import { MeasurementUtils } from '../Viewport/MeasurementUtils.js';
+﻿import { LineShape } from '../lineshape/linesshape.js';
+import { MeasurementUtils } from '../../viewport/measurementutils.js';
 
-export class Line extends BaseShape {
+export class Line extends LineShape {
     static get observedAttributes() {
-        return ['x1', 'y1', 'x2', 'y2', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
+        return [...LineShape.observedAttributes, 'x1', 'y1', 'x2', 'y2', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
 
     connectedCallback() {
@@ -13,112 +11,122 @@ export class Line extends BaseShape {
         this.updateFromCSS();
     }
 
-    protected createShape() {
-        const params: { [key: string]: string } = {
-            x1: this.getAttribute('x1') || '0',
-            y1: this.getAttribute('y1') || '0',
-            x2: this.getAttribute('x2') || '0',
-            y2: this.getAttribute('y2') || '0',
-            stroke: this.getAttribute('stroke') || '',
-            'stroke-width': this.getAttribute('stroke-width') || '0'
-        };
-        this.shape = new LineShape(params);
+    get mmx() {
+        return super.mmX;
     }
 
-    get x1(): number {
-        return this.shape ? (this.shape as LineShape).x1! : 0;
-    }
-
-    set x1(value: number) {
-        if (this.shape) {
-            (this.shape as LineShape).x1 = value;
+    set mmX(value: number) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('x1', `${value}${MeasurementUtils.getUnitFromFactor(this.x1Unit)}`);
+
+        super.mmX = value;
+        this.ignoreUpdate = true;
+        this.x1 = MeasurementUtils.updateFromMM(this.x1, value);
+        this.ignoreUpdate = false;
     }
 
-    get y1(): number {
-        return this.shape ? (this.shape as LineShape).y1! : 0;
+    get mmY() {
+        return super.mmY;
     }
 
-    set y1(value: number) {
-        if (this.shape) {
-            (this.shape as LineShape).y1 = value;
+    set mmY(value: number) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('y1', `${value}${MeasurementUtils.getUnitFromFactor(this.y1Unit)}`);
+
+        super.mmY = value;
+        this.ignoreUpdate = true;
+        this.y1 = MeasurementUtils.updateFromMM(this.y1, value);
+        this.ignoreUpdate = false;
     }
 
-    get x1Unit(): number {
-        return this.shape ? (this.shape as LineShape).x1Unit! : 1;
+    get x1(): string | null {
+        return this.getAttribute('x1') || '0mm';
     }
 
-    set x1Unit(value: number) {
-        if (this.shape) {
-            (this.shape as LineShape).x1Unit = value;
+    set x1(value: string) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('x1', `${this.x1}${MeasurementUtils.getUnitFromFactor(value)}`);
-    }
 
-    get y1Unit(): number {
-        return this.shape ? (this.shape as LineShape).y1Unit! : 1;
-    }
-
-    set y1Unit(value: number) {
-        if (this.shape) {
-            (this.shape as LineShape).y1Unit = value;
+        if (value) {
+            this.setAttribute('x1', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('x1');
         }
-        this.setAttribute('y1', `${this.y1}${MeasurementUtils.getUnitFromFactor(value)}`);
-    }
-
-    get x2(): number {
-        return this.shape ? (this.shape as LineShape).x2! : 0;
-    }
-
-    set x2(value: number) {
-        if (this.shape) {
-            (this.shape as LineShape).x2 = value;
+        if (this.ctx) {
+            this.draw(this.ctx);
         }
-        this.setAttribute('x2', `${value}${MeasurementUtils.getUnitFromFactor(this.x2Unit)}`);
     }
 
-    get y2(): number {
-        return this.shape ? (this.shape as LineShape).y2! : 0;
+    get y1(): string | null {
+        return this.getAttribute('y1') || '0mm';
     }
 
-    set y2(value: number) {
-        if (this.shape) {
-            (this.shape as LineShape).y2 = value;
+    set y1(value: string) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('y2', `${value}${MeasurementUtils.getUnitFromFactor(this.y2Unit)}`);
-    }
 
-    get x2Unit(): number {
-        return this.shape ? (this.shape as LineShape).x2Unit! : 1;
-    }
-
-    set x2Unit(value: number) {
-        if (this.shape) {
-            (this.shape as LineShape).x2Unit = value;
+        if (value) {
+            this.setAttribute('y1', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('y1');
         }
-        this.setAttribute('x2', `${this.x2}${MeasurementUtils.getUnitFromFactor(value)}`);
-    }
-
-    get y2Unit(): number {
-        return this.shape ? (this.shape as LineShape).y2Unit! : 1;
-    }
-
-    set y2Unit(value: number) {
-        if (this.shape) {
-            (this.shape as LineShape).y2Unit = value;
+        if (this.ctx) {
+            this.draw(this.ctx);
         }
-        this.setAttribute('y2', `${this.y2}${MeasurementUtils.getUnitFromFactor(value)}`);
     }
 
-    get mmX(): number {
-        return (this.shape as LineShape).mmX;
+    get x2(): string | null {
+        return this.getAttribute('x2') || '0mm';
     }
 
-    get mmY(): number {
-        return (this.shape as LineShape).mmY;
+    set x2(value: string) {
+        if (this.ignoreUpdate) {
+            return;
+        }
+
+        if (value) {
+            this.setAttribute('x2', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('x2');
+        }
+        if (this.ctx) {
+            this.draw(this.ctx);
+        }
+    }
+
+    get y2(): string | null {
+        return this.getAttribute('y2') || '0mm';
+    }
+
+    set y2(value: string) {
+        if (this.ignoreUpdate) {
+            return;
+        }
+
+        if (value) {
+            this.setAttribute('y2', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('y2');
+        }
+        if (this.ctx) {
+            this.draw(this.ctx);
+        }
     }
 
     protected updateFromCSS() {
@@ -130,31 +138,33 @@ export class Line extends BaseShape {
         const y2Value = style.getPropertyValue('--y2');
 
         if (x1Value) {
-            this.x1 = MeasurementUtils.parseMeasurement(x1Value);
-            this.x1Unit = MeasurementUtils.getUnitFactor(x1Value);
+            this.x1 = x1Value;
         }
 
         if (y1Value) {
-            this.y1 = MeasurementUtils.parseMeasurement(y1Value);
-            this.y1Unit = MeasurementUtils.getUnitFactor(y1Value);
+            this.y1 = y1Value;
         }
 
         if (x2Value) {
-            this.x2 = MeasurementUtils.parseMeasurement(x2Value);
-            this.x2Unit = MeasurementUtils.getUnitFactor(x2Value);
+            this.x2 = x2Value;
         }
 
         if (y2Value) {
-            this.y2 = MeasurementUtils.parseMeasurement(y2Value);
-            this.y2Unit = MeasurementUtils.getUnitFactor(y2Value);
+            this.y2 = y2Value;
         }
     }
 
+    protected render() {
+        this.ctx.lineCap = this.lineCap;
+        this.ctx.moveTo(MeasurementUtils.parseMeasurement(this.x1), MeasurementUtils.parseMeasurement(this.y1));
+        this.ctx.lineTo(MeasurementUtils.parseMeasurement(this.x2), MeasurementUtils.parseMeasurement(this.y2));
+    }
+
     public move(dx: number, dy: number) {
-        if (this.shape) {
-            (this.shape as LineShape).updateOffset(dx, dy);
-        }
+        this.mmX += dx;
+        this.mmY += dy;
     }
 }
+
 
 customElements.define('app-line', Line);

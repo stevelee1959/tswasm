@@ -1,4 +1,4 @@
-import { BaseComponent } from '../BaseComponent/BaseComponent.js';
+import { BaseComponent } from '../basecomponent/basecomponent.js';
 export class ContextMenu extends BaseComponent {
     constructor() {
         super();
@@ -22,4 +22,4 @@ export class ContextMenu extends BaseComponent {
     }
 }
 customElements.define('app-contextmenu', ContextMenu);
-//# sourceMappingURL=ContextMenu.js.map
+//# sourceMappingURL=contextmenu.js.map

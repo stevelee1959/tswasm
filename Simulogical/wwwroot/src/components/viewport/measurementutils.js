@@ -34,6 +34,10 @@ export class MeasurementUtils {
         }
         return 'px'; // Assume pixels if no unit is specified
     }
+    static updateFromMM(value, mm) {
+        value = value ?? "0mm";
+        return `${(mm * MeasurementUtils.getUnitFactor(value)).toFixed(2)}${MeasurementUtils.getUnit(value)}`;
+    }
 }
 // Conversion map for units to their factors
 MeasurementUtils.unitConversionMap = {
@@ -45,4 +49,4 @@ MeasurementUtils.unitConversionMap = {
     'yd': 914.4,
     'px': 1 / 25.4 // Assuming 96 DPI, 1 inch = 96 pixels, so 1 pixel = 1/96 inch = 1/25.4 mm
 };
-//# sourceMappingURL=MeasurementUtils.js.map
+//# sourceMappingURL=measurementutils.js.map

@@ -114,4 +114,4 @@ export class Ruler {
         return normalized * magnitude;
     }
 }
-//# sourceMappingURL=Ruler.js.map
+//# sourceMappingURL=ruler.js.map

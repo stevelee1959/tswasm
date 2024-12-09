@@ -3,7 +3,7 @@ import { MeasurementUtils } from '../../viewport/measurementutils.js';
 
 export class Arc extends BaseShape {
     static get observedAttributes() {
-        return ['cx', 'cy', 'radius', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
+        return [...BaseShape.observedAttributes, 'cx', 'cy', 'radius', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
 
     connectedCallback() {

@@ -1,170 +1,161 @@
-﻿import { FilledShape } from '../FilledShape/FilledShape.js';
-import { RectShape } from '../Shape/Shapes/RectShape.js';
-import { Shape } from '../Shape/Shape.js';
-import { MeasurementUtils } from '../Viewport/MeasurementUtils.js';
+﻿import { FilledShape } from '../filledshape/filledshape.js';
+import { MeasurementUtils } from '../../viewport/measurementutils.js';
 
 export class Rect extends FilledShape {
     static get observedAttributes() {
-        return [...FilledShape.observedAttributes, 'x', 'y', 'width', 'height', 'x-unit', 'y-unit', 'width-unit', 'height-unit'];
+        return [...FilledShape.observedAttributes, 'x', 'y', 'width', 'height'];
     }
 
-    connectedCallback() {
-        super.connectedCallback();
-        this.updateFromCSS();
+    get mmx() {
+        return super.mmX;
     }
 
-    protected createShape() {
-        const params: { [key: string]: string } = {
-            x: this.getAttribute('x') || '0',
-            y: this.getAttribute('y') || '0',
-            width: this.getAttribute('width') || '0',
-            height: this.getAttribute('height') || '0',
-            stroke: this.getAttribute('stroke') || '',
-            'stroke-width': this.getAttribute('stroke-width') || '0',
-            fill: this.getAttribute('fill') || ''
-        };
-        this.shape = new RectShape(params);
-    }
-
-    get x(): number {
-        return this.shape ? this.shape.x! : 0;
-    }
-
-    set x(value: number) {
-        if (this.shape) {
-            this.shape.x = value;
+    set mmX(value: number) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('x', `${value}${MeasurementUtils.getUnitFromFactor(this.xUnit)}`);
+
+        super.mmX = value;
+        this.ignoreUpdate = true;
+        this.x = MeasurementUtils.updateFromMM(this.x, value);
+        this.ignoreUpdate = false;
     }
 
-    get y(): number {
-        return this.shape ? this.shape.y! : 0;
+    get mmY() {
+        return super.mmY;
     }
 
-    set y(value: number) {
-        if (this.shape) {
-            this.shape.y = value;
+    set mmY(value: number) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('y', `${value}${MeasurementUtils.getUnitFromFactor(this.yUnit)}`);
+
+        super.mmY = value;
+        this.ignoreUpdate = true;
+        this.y = MeasurementUtils.updateFromMM(this.y, value);
+        this.ignoreUpdate = false;
     }
 
-    get xUnit(): number {
-        return this.shape ? this.shape.xUnit! : 1;
+    get x(): string | null {
+        return this.getAttribute('x') || '0mm';
     }
 
-    set xUnit(value: number) {
-        if (this.shape) {
-            this.shape.xUnit = value;
+    set x(value: string) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('x', `${this.x}${MeasurementUtils.getUnitFromFactor(value)}`);
-    }
 
-    get yUnit(): number {
-        return this.shape ? this.shape.yUnit! : 1;
-    }
-
-    set yUnit(value: number) {
-        if (this.shape) {
-            this.shape.yUnit = value;
+        if (value) {
+            this.setAttribute('x', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('x');
         }
-        this.setAttribute('y', `${this.y}${MeasurementUtils.getUnitFromFactor(value)}`);
-    }
-
-    get width(): number {
-        return this.shape ? (this.shape as RectShape).width! : 0;
-    }
-
-    set width(value: number) {
-        if (this.shape) {
-            (this.shape as RectShape).width = value;
+        if (this.ctx) {
+            this.draw(this.ctx);
         }
-        this.setAttribute('width', `${value}${MeasurementUtils.getUnitFromFactor(this.widthUnit)}`);
     }
 
-    get widthUnit(): number {
-        return this.shape ? (this.shape as RectShape).widthUnit! : 1;
+    get y(): string | null {
+        return this.getAttribute('y') || '0mm';
     }
 
-    set widthUnit(value: number) {
-        if (this.shape) {
-            (this.shape as RectShape).widthUnit = value;
+    set y(value: string) {
+        if (this.ignoreUpdate) {
+            return;
         }
-        this.setAttribute('width', `${this.width}${MeasurementUtils.getUnitFromFactor(value)}`);
-    }
 
-    get height(): number {
-        return this.shape ? (this.shape as RectShape).height! : 0;
-    }
-
-    set height(value: number) {
-        if (this.shape) {
-            (this.shape as RectShape).height = value;
+        if (value) {
+            this.setAttribute('y', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('y');
         }
-        this.setAttribute('height', `${value}${MeasurementUtils.getUnitFromFactor(this.heightUnit)}`);
-    }
-
-    get heightUnit(): number {
-        return this.shape ? (this.shape as RectShape).heightUnit! : 1;
-    }
-
-    set heightUnit(value: number) {
-        if (this.shape) {
-            (this.shape as RectShape).heightUnit = value;
+        if (this.ctx) {
+            this.draw(this.ctx);
         }
-        this.setAttribute('height', `${this.height}${MeasurementUtils.getUnitFromFactor(value)}`);
     }
 
-    get mmX(): number {
-        return this.shape ? (this.shape as RectShape).mmX : 0;
+    get width(): string | null {
+        return this.getAttribute('width') || '0mm';
     }
 
-    get mmY(): number {
-        return this.shape ? (this.shape as RectShape).mmY : 0;
+    set width(value: string) {
+        if (this.ignoreUpdate) {
+            return;
+        }
+
+        if (value) {
+            this.setAttribute('width', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('width');
+        }
+        if (this.ctx) {
+            this.draw(this.ctx);
+        }
     }
 
-    public move(dx: number, dy: number) {
-        if (this.shape) {
-            (this.shape as RectShape).updateOffset(dx, dy);
+    get height(): string | null {
+        return this.getAttribute('height') || '0mm';
+    }
+
+    set height(value: string) {
+        if (this.ignoreUpdate) {
+            return;
+        }
+
+        if (value) {
+            this.setAttribute('height', value);
+            this.ignoreUpdate = true;
+            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.ignoreUpdate = false;
+        } else {
+            this.removeAttribute('height');
+        }
+        if (this.ctx) {
+            this.draw(this.ctx);
         }
     }
 
     protected updateFromCSS() {
         super.updateFromCSS();
         const style = getComputedStyle(this);
-        const xValue = style.getPropertyValue('--x');
-        const yValue = style.getPropertyValue('--y');
-        const widthValue = style.getPropertyValue('--width');
-        const heightValue = style.getPropertyValue('--height');
+        const x = style.getPropertyValue('--x');
+        const y = style.getPropertyValue('--y');
+        const width = style.getPropertyValue('--width');
+        const height = style.getPropertyValue('--height');
 
-        if (xValue) {
-            this.x = MeasurementUtils.parseMeasurement(xValue);
-            this.xUnit = MeasurementUtils.getUnitFactor(xValue);
+        if (x) {
+            this.x = x;
         }
 
-        if (yValue) {
-            this.y = MeasurementUtils.parseMeasurement(yValue);
-            this.yUnit = MeasurementUtils.getUnitFactor(yValue);
+        if (y) {
+            this.y = y;
         }
 
-        if (widthValue) {
-            this.width = MeasurementUtils.parseMeasurement(widthValue);
-            this.widthUnit = MeasurementUtils.getUnitFactor(widthValue);
+        if (width) {
+            this.width = width;
         }
 
-        if (heightValue) {
-            this.height = MeasurementUtils.parseMeasurement(heightValue);
-            this.heightUnit = MeasurementUtils.getUnitFactor(heightValue);
+        if (height) {
+            this.height = height;
         }
+    }
 
-        const right = parseFloat(style.right);
-        if (!isNaN(right)) {
-            this.width += right - (this.x + this.width);
-        }
+    protected render() {
+        this.ctx.rect(MeasurementUtils.parseMeasurement(this.x), MeasurementUtils.parseMeasurement(this.y), MeasurementUtils.parseMeasurement(this.width), MeasurementUtils.parseMeasurement(this.height));
+    }
 
-        const bottom = parseFloat(style.bottom);
-        if (!isNaN(bottom)) {
-            this.height += bottom - (this.y + this.height);
-        }
+    public move(dx: number, dy: number) {
+        this.mmX += dx;
+        this.mmY += dy;
     }
 }
 
