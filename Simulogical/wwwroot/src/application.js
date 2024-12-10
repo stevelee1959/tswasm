@@ -45,8 +45,7 @@ class Application {
 }
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForInitialization();
-    const appProxy = new Application();
-    window.appProxy = appProxy; // Set global reference
+    window.appProxy = new Application(); // Set global reference
     Components.start();
 });
 window.registerDotNetObject = function (dotNetObject) {
