@@ -272,26 +272,28 @@ export class Viewport extends BaseComponent {
                 const widthUnit = viewWidthAttr ? Measurement.getUnit(viewWidthAttr) : 'mm';
                 const heightUnit = viewHeightAttr ? Measurement.getUnit(viewHeightAttr) : 'mm';
 
-                const viewWidth = viewWidthMM / Measurement.unitConversionMap[widthUnit];
-                const viewHeight = viewHeightMM / Measurement.unitConversionMap[heightUnit];
+                const viewWidth = viewWidthMM  * this.scale / Measurement.unitConversionMap[widthUnit];
+                const viewHeight = viewHeightMM * this.scale / Measurement.unitConversionMap[heightUnit];
                 const pixelsPerUnit = pixelsPerMM * Measurement.unitConversionMap[widthUnit];
 
                 // Draw the rulers using pixelsPerUnit
                 this.displayWidth = Ruler.drawRuler(
                     topRulerCtx,
-                    this.topRuler.width,
+                    this.topRuler.width ,
                     viewWidth,
                     pixelsPerUnit,
                     false,
-                    scrollLeft
+                    scrollLeft,
+                    this.scale
                 );
                 this.displayHeight = Ruler.drawRuler(
                     leftRulerCtx,
-                    this.leftRuler.height,
+                    this.leftRuler.height ,
                     viewHeight,
                     pixelsPerUnit,
                     true,
-                    scrollTop
+                    scrollTop,
+                    this.scale
                 );
             }
         }

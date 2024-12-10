@@ -2,18 +2,20 @@
     static drawRuler(
         ctx: CanvasRenderingContext2D,
         pixelLength: number,        // Length of the ruler in pixels
-        physicalLength: number,     // Physical length in mm
-        pixelsPerUnit: number,      // Pixels per mm
+        physicalLength: number,     // Physical length in units
+        pixelsPerUnit: number,      // Pixels per unit
         vertical: boolean,
-        scrollOffset: number
+        scrollOffset: number,
+        scale: number               // scaling factor
     ): number {
+
         const {
             firstPos,
             lastPos,
             minorStepPixels,
             graduationsPerMajorStep,
             majorStepUnits
-        } = Ruler.calculateGraduations(pixelLength, pixelsPerUnit, scrollOffset);
+        } = Ruler.calculateGraduations(pixelLength, physicalLength, pixelsPerUnit, scrollOffset, scale);
 
         // Create an offscreen canvas
         const offscreenCanvas = document.createElement('canvas');
@@ -84,8 +86,10 @@
 
     private static calculateGraduations(
         pixelLength: number,
+        physicalLength: number,
         pixelsPerUnit: number,
-        scrollOffset: number
+        scrollOffset: number,
+        scale: number
     ): {
         firstPos: number,
         lastPos: number,
@@ -95,6 +99,9 @@
     } {
         const idealGraduationSpacing = 25; // Ideal spacing in pixels between graduations
         const minGraduationSpacing = 10;   // Minimum allowed spacing in pixels
+
+        // Adjust physical length based on scale
+        const adjustedPhysicalLength = physicalLength * scale;
 
         // Determine minor step in physical units
         let minorStepUnits = Ruler.calculateStepSize(idealGraduationSpacing / pixelsPerUnit);
@@ -113,8 +120,8 @@
         const majorStepUnits = minorStepUnits * graduationsPerMajorStep;
 
         // Calculate the start and end positions
-        const firstPos = -scrollOffset;
-        const lastPos = pixelLength - scrollOffset;
+        const firstPos = -scrollOffset * Math.max(1, scale);
+        const lastPos = (pixelLength - scrollOffset) * Math.max(1, scale);
 
         return {
             firstPos,

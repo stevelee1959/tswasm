@@ -1,0 +1,3 @@
+﻿# Ignore compiled JavaScript files
+wwwroot/src/**/*.js
+wwwroot/src/**/*.js.map

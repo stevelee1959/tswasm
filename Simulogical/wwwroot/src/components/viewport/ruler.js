@@ -1,9 +1,10 @@
 export class Ruler {
     static drawRuler(ctx, pixelLength, // Length of the ruler in pixels
-    physicalLength, // Physical length in mm
-    pixelsPerUnit, // Pixels per mm
-    vertical, scrollOffset) {
-        const { firstPos, lastPos, minorStepPixels, graduationsPerMajorStep, majorStepUnits } = Ruler.calculateGraduations(pixelLength, pixelsPerUnit, scrollOffset);
+    physicalLength, // Physical length in units
+    pixelsPerUnit, // Pixels per unit
+    vertical, scrollOffset, scale // scaling factor
+    ) {
+        const { firstPos, lastPos, minorStepPixels, graduationsPerMajorStep, majorStepUnits } = Ruler.calculateGraduations(pixelLength, physicalLength, pixelsPerUnit, scrollOffset, scale);
         // Create an offscreen canvas
         const offscreenCanvas = document.createElement('canvas');
         offscreenCanvas.width = ctx.canvas.width;
@@ -66,9 +67,11 @@ export class Ruler {
         ctx.drawImage(offscreenCanvas, 0, 0);
         return lastPos - firstPos;
     }
-    static calculateGraduations(pixelLength, pixelsPerUnit, scrollOffset) {
+    static calculateGraduations(pixelLength, physicalLength, pixelsPerUnit, scrollOffset, scale) {
         const idealGraduationSpacing = 25; // Ideal spacing in pixels between graduations
         const minGraduationSpacing = 10; // Minimum allowed spacing in pixels
+        // Adjust physical length based on scale
+        const adjustedPhysicalLength = physicalLength * scale;
         // Determine minor step in physical units
         let minorStepUnits = Ruler.calculateStepSize(idealGraduationSpacing / pixelsPerUnit);
         // Calculate minor step in pixels
@@ -82,8 +85,8 @@ export class Ruler {
         const graduationsPerMajorStep = 10;
         const majorStepUnits = minorStepUnits * graduationsPerMajorStep;
         // Calculate the start and end positions
-        const firstPos = -scrollOffset;
-        const lastPos = pixelLength - scrollOffset;
+        const firstPos = -scrollOffset * Math.max(1, scale);
+        const lastPos = (pixelLength - scrollOffset) * Math.max(1, scale);
         return {
             firstPos,
             lastPos,
