@@ -1,5 +1,5 @@
 ﻿import { BaseShape } from '../baseshape/baseshape.js';
-import { MeasurementUtils } from '../../viewport/measurementutils.js';
+import { Measurement } from '../../measurement/measurement.js';
 
 export class Bezier extends BaseShape {
     static get observedAttributes() {
@@ -22,7 +22,7 @@ export class Bezier extends BaseShape {
 
         super.mmX = value;
         this.ignoreUpdate = true;
-        this.x1 = MeasurementUtils.updateFromMM(this.x1, value);
+        this.x1 = Measurement.updateFromMM(this.x1, value);
         this.ignoreUpdate = false;
     }
 
@@ -37,7 +37,7 @@ export class Bezier extends BaseShape {
 
         super.mmY = value;
         this.ignoreUpdate = true;
-        this.y1 = MeasurementUtils.updateFromMM(this.y1, value);
+        this.y1 = Measurement.updateFromMM(this.y1, value);
         this.ignoreUpdate = false;
     }
 
@@ -53,7 +53,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('x1', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('x1');
@@ -75,7 +75,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('y1', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('y1');
@@ -97,7 +97,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('x2', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('x2');
@@ -119,7 +119,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('y2', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('y2');
@@ -141,7 +141,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('x3', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('x3');
@@ -163,7 +163,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('y3', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('y3');
@@ -211,9 +211,9 @@ export class Bezier extends BaseShape {
 
     protected render() {
         this.ctx.bezierCurveTo(
-            MeasurementUtils.parseMeasurement(this.x1), MeasurementUtils.parseMeasurement(this.y1),
-            MeasurementUtils.parseMeasurement(this.x2), MeasurementUtils.parseMeasurement(this.y2),
-            MeasurementUtils.parseMeasurement(this.x3), MeasurementUtils.parseMeasurement(this.y3),
+            Measurement.toMM(this.x1), Measurement.toMM(this.y1),
+            Measurement.toMM(this.x2), Measurement.toMM(this.y2),
+            Measurement.toMM(this.x3), Measurement.toMM(this.y3),
         );
     }
 

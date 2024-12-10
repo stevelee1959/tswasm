@@ -1,4 +1,4 @@
-﻿export class MeasurementUtils {
+﻿export class Measurement {
     // Conversion map for units to their factors
     public static unitConversionMap: { [unit: string]: number } = {
         'mm': 1,
@@ -10,8 +10,8 @@
         'px': 1 / 25.4 // Assuming 96 DPI, 1 inch = 96 pixels, so 1 pixel = 1/96 inch = 1/25.4 mm
     };
 
-    // Parse a measurement string and return the numeric value
-    public static parseMeasurement(value: string): number {
+    // Parse a measurement string and return the numeric value as mm
+    public static toMM(value: string): number {
         const match = value.match(/([\d.]+)([a-zA-Z]+)/);
         if (match) {
             const [, num, unit] = match;
@@ -51,7 +51,7 @@
 
     public static updateFromMM(value: string | null, mm: number): string {
         value = value ?? "0mm";
-        return `${(mm * MeasurementUtils.getUnitFactor(value)).toFixed(2)}${MeasurementUtils.getUnit(value)}`;
+        return `${(mm * Measurement.getUnitFactor(value)).toFixed(2)}${Measurement.getUnit(value)}`;
     }
 }
 

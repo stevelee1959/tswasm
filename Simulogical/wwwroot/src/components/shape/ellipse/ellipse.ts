@@ -1,6 +1,6 @@
 ﻿import { FilledShape } from '../filledshape/filledshape.js';
 
-import { MeasurementUtils } from '../../viewport/measurementutils.js';
+import { Measurement } from '../../measurement/measurement.js';
 
 export class Ellipse extends FilledShape {
     static get observedAttributes() {
@@ -23,7 +23,7 @@ export class Ellipse extends FilledShape {
 
         super.mmX = value;
         this.ignoreUpdate = true;
-        this.cx = MeasurementUtils.updateFromMM(this.cx, value);
+        this.cx = Measurement.updateFromMM(this.cx, value);
         this.ignoreUpdate = false;
     }
 
@@ -38,7 +38,7 @@ export class Ellipse extends FilledShape {
 
         super.mmY = value;
         this.ignoreUpdate = true;
-        this.cy = MeasurementUtils.updateFromMM(this.cy, value);
+        this.cy = Measurement.updateFromMM(this.cy, value);
         this.ignoreUpdate = false;
     }
 
@@ -54,7 +54,7 @@ export class Ellipse extends FilledShape {
         if (value) {
             this.setAttribute('cx', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('cx');
@@ -76,7 +76,7 @@ export class Ellipse extends FilledShape {
         if (value) {
             this.setAttribute('cy', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('cy');
@@ -178,10 +178,10 @@ export class Ellipse extends FilledShape {
 
     protected render() {
         this.ctx.ellipse(
-            MeasurementUtils.parseMeasurement(this.cx),
-            MeasurementUtils.parseMeasurement(this.cy),
-            MeasurementUtils.parseMeasurement(this.radiusX),
-            MeasurementUtils.parseMeasurement(this.radiusY),
+            Measurement.toMM(this.cx),
+            Measurement.toMM(this.cy),
+            Measurement.toMM(this.radiusX),
+            Measurement.toMM(this.radiusY),
             0,
             0,
             2 * Math.PI

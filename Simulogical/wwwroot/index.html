@@ -6,12 +6,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Simulogical</title>
     <base href="/" />
-    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/styles.css" />
     <link rel="icon" type="image/png" href="favicon.png" />
 </head>
 
 <body>
-    <div id="app">Loading...</div>
+    <div class="top-section">
+    </div>
+    <div class="status-section">
+    </div>
+    <div class="main-content">
+        <div class="left-section" id="left-section">
+            <app-default><app-default>
+        </div>
+        <div class="splitter splitter-left" id="left-splitter">
+            <div class="triangle"></div>
+        </div>
+        <div class="center-section" id="center-section">
+            <div class="top-center-section">
+                <app-surface scale="2" view-width="3000mm" view-height="2000mm" contextmenu="context-menu">
+                    <app-rect x="2500mm" y="500mm" width="200mm" height="100mm" stroke="black" stroke-width="0.5mm" fill="#aaff55"></app-rect>
+                </app-surface>
+            </div>
+            <div class="bottom-center-section">
+                <div class="left-child">
+                    <div id="viewport-size"></div>
+                </div>
+                <div class="center-child"></div>
+                <div class="right-child">
+                    <app-trackbar low-value="0" high-value="12" min-gap="5"></app-trackbar>
+                </div>
+            </div>
+        </div>
+        <div class="splitter splitter-right" id="right-splitter">
+            <div class="triangle"></div>
+        </div>
+        <div class="right-section" id="right-section">
+            <app-default></app-default>
+        </div>
+    </div>
+    <div class="footer-section">
+        <app-contextmenu id="context-menu"></app-contextmenu>
+    </div>
     <script type="module" src="src/application.js"></script>
     <script src="_framework/blazor.webassembly.js"></script>
 </body>

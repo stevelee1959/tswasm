@@ -1,5 +1,5 @@
 ﻿import { LineShape } from '../lineshape/linesshape.js';
-import { MeasurementUtils } from '../../viewport/measurementutils.js';
+import { Measurement } from '../../measurement/measurement.js';
 
 export class Line extends LineShape {
     static get observedAttributes() {
@@ -22,7 +22,7 @@ export class Line extends LineShape {
 
         super.mmX = value;
         this.ignoreUpdate = true;
-        this.x1 = MeasurementUtils.updateFromMM(this.x1, value);
+        this.x1 = Measurement.updateFromMM(this.x1, value);
         this.ignoreUpdate = false;
     }
 
@@ -37,7 +37,7 @@ export class Line extends LineShape {
 
         super.mmY = value;
         this.ignoreUpdate = true;
-        this.y1 = MeasurementUtils.updateFromMM(this.y1, value);
+        this.y1 = Measurement.updateFromMM(this.y1, value);
         this.ignoreUpdate = false;
     }
 
@@ -53,7 +53,7 @@ export class Line extends LineShape {
         if (value) {
             this.setAttribute('x1', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('x1');
@@ -75,7 +75,7 @@ export class Line extends LineShape {
         if (value) {
             this.setAttribute('y1', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('y1');
@@ -97,7 +97,7 @@ export class Line extends LineShape {
         if (value) {
             this.setAttribute('x2', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('x2');
@@ -119,7 +119,7 @@ export class Line extends LineShape {
         if (value) {
             this.setAttribute('y2', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('y2');
@@ -156,8 +156,8 @@ export class Line extends LineShape {
 
     protected render() {
         this.ctx.lineCap = this.lineCap;
-        this.ctx.moveTo(MeasurementUtils.parseMeasurement(this.x1), MeasurementUtils.parseMeasurement(this.y1));
-        this.ctx.lineTo(MeasurementUtils.parseMeasurement(this.x2), MeasurementUtils.parseMeasurement(this.y2));
+        this.ctx.moveTo(Measurement.toMM(this.x1), Measurement.toMM(this.y1));
+        this.ctx.lineTo(Measurement.toMM(this.x2), Measurement.toMM(this.y2));
     }
 
     public move(dx: number, dy: number) {

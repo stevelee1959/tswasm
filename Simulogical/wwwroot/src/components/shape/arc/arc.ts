@@ -1,5 +1,5 @@
 ﻿import { BaseShape } from '../baseshape/baseshape.js';
-import { MeasurementUtils } from '../../viewport/measurementutils.js';
+import { Measurement } from '../../measurement/measurement.js';
 
 export class Arc extends BaseShape {
     static get observedAttributes() {
@@ -22,7 +22,7 @@ export class Arc extends BaseShape {
 
         super.mmX = value;
         this.ignoreUpdate = true;
-        this.cx = MeasurementUtils.updateFromMM(this.cx, value);
+        this.cx = Measurement.updateFromMM(this.cx, value);
         this.ignoreUpdate = false;
     }
 
@@ -37,7 +37,7 @@ export class Arc extends BaseShape {
 
         super.mmY = value;
         this.ignoreUpdate = true;
-        this.cy = MeasurementUtils.updateFromMM(this.cy, value);
+        this.cy = Measurement.updateFromMM(this.cy, value);
         this.ignoreUpdate = false;
     }
 
@@ -53,7 +53,7 @@ export class Arc extends BaseShape {
         if (value) {
             this.setAttribute('cx', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('cx');
@@ -75,7 +75,7 @@ export class Arc extends BaseShape {
         if (value) {
             this.setAttribute('cy', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('cy');
@@ -158,9 +158,9 @@ export class Arc extends BaseShape {
 
     protected render() {
         this.ctx.arc(
-            MeasurementUtils.parseMeasurement(this.cx),
-            MeasurementUtils.parseMeasurement(this.cy),
-            MeasurementUtils.parseMeasurement(this.radius),
+            Measurement.toMM(this.cx),
+            Measurement.toMM(this.cy),
+            Measurement.toMM(this.radius),
             this.startAngle * Math.PI / 180,
             this.endAngle * Math.PI / 180
         );

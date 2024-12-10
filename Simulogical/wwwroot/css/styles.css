@@ -1,0 +1,221 @@
+﻿/* CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+}
+
+/* Existing Styles */
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.top-section {
+    background-color: #f1f1f1;
+    padding: 1em;
+    flex: 0 0 40px; /* Fixed height for the top section */
+}
+
+.status-section {
+    background-color: #e1e1e1;
+    padding: 1em;
+    flex: 0 0 20px; /* Fixed height for the status section */
+}
+
+.main-content {
+    display: flex;
+    flex: 1; /* Take up remaining space */
+    overflow: hidden;
+}
+
+    .main-content .left-section, .main-content .center-section, .main-content .right-section {
+        float: left;
+        height: 100%;
+    }
+
+    .main-content .left-section {
+        width: 10%;
+        overflow: auto; /* Enable scrolling */
+    }
+
+
+    .main-content .center-section {
+        width: 70%;
+        display: flex;
+        flex-direction: column;
+        padding: 0; /* Remove padding */
+    }
+
+    .main-content .right-section {
+        width: 20%;
+    }
+
+.left-section, .right-section {
+    background-color: #d1d1d1;
+    padding: 1em;
+    /*flex: 0 0 200px; */ /* Initial width for the sections */
+    cursor: default;
+    min-width: 0; /* Allow sections to collapse completely */
+}
+
+.center-section {
+    background-color: #c1c1c1;
+    flex: 1; /* Take up remaining space */
+    display: flex;
+    flex-direction: column;
+}
+
+.top-center-section {
+    flex: 1; /* Take up remaining space */
+    overflow: auto;
+}
+
+.bottom-center-section {
+    display: flex;
+    flex-direction: row;
+    flex: 0 0 25px; /* Fixed height for the status bar */
+    overflow: auto;
+}
+
+    .bottom-center-section .left-child {
+        flex: 0 1 auto; /* Size to content */
+        background-color: #e1e1e1;
+        display: flex; /* Use Flexbox */
+        align-items: center; /* Vertically center */
+    }
+
+    .bottom-center-section .center-child {
+        flex: 1;
+        background-color: #f1f1f1;
+    }
+
+    .bottom-center-section .right-child {
+        width: 200px;
+        background-color: #e1e1e1;
+        padding: 0 5px; /* Add padding to prevent scrollbars */
+    }
+
+.footer-section {
+    background-color: #b1b1b1;
+    padding: 1em;
+    flex: 0 0 40px; /* Fixed height for the footer section */
+}
+
+.main-content .splitter {
+    background-color: #999;
+    width: 5px;
+    cursor: col-resize;
+    flex: 0 0 auto;
+    position: relative;
+    margin: 0; /* Ensure no margin */
+    padding: 0; /* Ensure no padding */
+    border: none; /* Ensure no border */
+}
+
+    .main-content .splitter:hover {
+        cursor: col-resize; /* Ensure the cursor is set to col-resize on hover */
+    }
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    cursor: pointer;
+    display: none; /* Hide by default */
+}
+
+.splitter-left:hover .triangle {
+    border-width: 5px 5px 5px 0;
+    border-color: transparent black transparent transparent;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: block; /* Show when hovered */
+}
+
+.splitter-right:hover .triangle {
+    border-width: 5px 0 5px 5px;
+    border-color: transparent transparent transparent black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: block; /* Show when hovered */
+}
+
+.triangle.collapsed {
+    border-width: 5px 5px 5px 0;
+    border-color: transparent black transparent transparent;
+}
+
+.splitter-left:hover .triangle.collapsed {
+    border-width: 5px 0 5px 5px;
+    border-color: transparent transparent transparent black;
+}
+
+.splitter-right:hover .triangle.collapsed {
+    border-width: 5px 5px 5px 0;
+    border-color: transparent black transparent transparent;
+}
+
+.transition {
+    transition: width 0.3s ease-in-out; /* Add transition for width */
+}
+
+/* Media Queries */
+
+/* Mobile Phones */
+@media (max-width: 600px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .left-section, .right-section, .splitter {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 5px;
+        cursor: default;
+    }
+}
+
+/* Tablets */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .left-section, .right-section, .splitter {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 5px;
+        cursor: default;
+    }
+}
+
+/* Desktops */
+@media (min-width: 1025px) {
+    .main-content {
+        flex-direction: row;
+    }
+
+    .left-section, .right-section, .splitter {
+        flex: 0 0 auto;
+        width: 5px;
+        cursor: col-resize; /* Ensure the cursor is set to col-resize */
+    }
+}

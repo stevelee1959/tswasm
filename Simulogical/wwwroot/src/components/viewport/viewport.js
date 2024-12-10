@@ -1,6 +1,6 @@
 import { BaseComponent } from '../basecomponent/basecomponent.js';
 import { Ruler } from './ruler.js';
-import { MeasurementUtils } from './measurementutils.js';
+import { Measurement } from '../measurement/measurement.js';
 export class Viewport extends BaseComponent {
     constructor() {
         super();
@@ -133,8 +133,8 @@ export class Viewport extends BaseComponent {
     }
     updateView() {
         if (this.windowDiv && this.viewDiv) {
-            this._viewWidth = this.getAttribute('view-width') ? MeasurementUtils.parseMeasurement(this.getAttribute('view-width')) : 1000; // Default to 1000mm
-            this._viewHeight = this.getAttribute('view-height') ? MeasurementUtils.parseMeasurement(this.getAttribute('view-height')) : 1000; // Default to 1000mm
+            this._viewWidth = this.getAttribute('view-width') ? Measurement.toMM(this.getAttribute('view-width')) : 1000; // Default to 1000mm
+            this._viewHeight = this.getAttribute('view-height') ? Measurement.toMM(this.getAttribute('view-height')) : 1000; // Default to 1000mm
             // Calculate pixels per mm based on scale and window size
             this._pixelsPerMM = ((this.windowDiv.clientWidth - this.leftRuler.width) / this._viewWidth) * this.scale * window.devicePixelRatio;
             // Calculate view dimensions in pixels
@@ -198,10 +198,10 @@ export class Viewport extends BaseComponent {
         if (viewportSizeElement) {
             const viewWidthAttr = this.getAttribute('view-width');
             const viewHeightAttr = this.getAttribute('view-height');
-            const widthUnit = viewWidthAttr ? MeasurementUtils.getUnit(viewWidthAttr) : 'mm';
-            const heightUnit = viewHeightAttr ? MeasurementUtils.getUnit(viewHeightAttr) : 'mm';
-            const widthInUnits = this._viewWidth / MeasurementUtils.unitConversionMap[widthUnit];
-            const heightInUnits = this._viewHeight / MeasurementUtils.unitConversionMap[heightUnit];
+            const widthUnit = viewWidthAttr ? Measurement.getUnit(viewWidthAttr) : 'mm';
+            const heightUnit = viewHeightAttr ? Measurement.getUnit(viewHeightAttr) : 'mm';
+            const widthInUnits = this._viewWidth / Measurement.unitConversionMap[widthUnit];
+            const heightInUnits = this._viewHeight / Measurement.unitConversionMap[heightUnit];
             viewportSizeElement.style.whiteSpace = 'nowrap';
             viewportSizeElement.style.textAlign = 'left';
             viewportSizeElement.style.fontSize = '10pt';

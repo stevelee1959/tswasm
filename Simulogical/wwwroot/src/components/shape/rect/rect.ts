@@ -1,5 +1,5 @@
 ﻿import { FilledShape } from '../filledshape/filledshape.js';
-import { MeasurementUtils } from '../../viewport/measurementutils.js';
+import { Measurement } from '../../measurement/measurement.js';
 
 export class Rect extends FilledShape {
     static get observedAttributes() {
@@ -17,7 +17,7 @@ export class Rect extends FilledShape {
 
         super.mmX = value;
         this.ignoreUpdate = true;
-        this.x = MeasurementUtils.updateFromMM(this.x, value);
+        this.x = Measurement.updateFromMM(this.x, value);
         this.ignoreUpdate = false;
     }
 
@@ -32,7 +32,7 @@ export class Rect extends FilledShape {
 
         super.mmY = value;
         this.ignoreUpdate = true;
-        this.y = MeasurementUtils.updateFromMM(this.y, value);
+        this.y = Measurement.updateFromMM(this.y, value);
         this.ignoreUpdate = false;
     }
 
@@ -48,7 +48,7 @@ export class Rect extends FilledShape {
         if (value) {
             this.setAttribute('x', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('x');
@@ -70,7 +70,7 @@ export class Rect extends FilledShape {
         if (value) {
             this.setAttribute('y', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('y');
@@ -92,7 +92,7 @@ export class Rect extends FilledShape {
         if (value) {
             this.setAttribute('width', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('width');
@@ -114,7 +114,7 @@ export class Rect extends FilledShape {
         if (value) {
             this.setAttribute('height', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('height');
@@ -150,7 +150,7 @@ export class Rect extends FilledShape {
     }
 
     protected render() {
-        this.ctx.rect(MeasurementUtils.parseMeasurement(this.x), MeasurementUtils.parseMeasurement(this.y), MeasurementUtils.parseMeasurement(this.width), MeasurementUtils.parseMeasurement(this.height));
+        this.ctx.rect(Measurement.toMM(this.x), Measurement.toMM(this.y), Measurement.toMM(this.width), Measurement.toMM(this.height));
     }
 
     public move(dx: number, dy: number) {

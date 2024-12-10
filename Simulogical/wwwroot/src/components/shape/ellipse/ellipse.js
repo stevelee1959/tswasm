@@ -1,5 +1,5 @@
 import { FilledShape } from '../filledshape/filledshape.js';
-import { MeasurementUtils } from '../../viewport/measurementutils.js';
+import { Measurement } from '../../measurement/measurement.js';
 export class Ellipse extends FilledShape {
     static get observedAttributes() {
         return [...FilledShape.observedAttributes, 'cx', 'cy', 'radius-x', 'radius-y', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
@@ -17,7 +17,7 @@ export class Ellipse extends FilledShape {
         }
         super.mmX = value;
         this.ignoreUpdate = true;
-        this.cx = MeasurementUtils.updateFromMM(this.cx, value);
+        this.cx = Measurement.updateFromMM(this.cx, value);
         this.ignoreUpdate = false;
     }
     get mmY() {
@@ -29,7 +29,7 @@ export class Ellipse extends FilledShape {
         }
         super.mmY = value;
         this.ignoreUpdate = true;
-        this.cy = MeasurementUtils.updateFromMM(this.cy, value);
+        this.cy = Measurement.updateFromMM(this.cy, value);
         this.ignoreUpdate = false;
     }
     get cx() {
@@ -42,7 +42,7 @@ export class Ellipse extends FilledShape {
         if (value) {
             this.setAttribute('cx', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         }
         else {
@@ -62,7 +62,7 @@ export class Ellipse extends FilledShape {
         if (value) {
             this.setAttribute('cy', value);
             this.ignoreUpdate = true;
-            this.mmX = MeasurementUtils.parseMeasurement(value);
+            this.mmX = Measurement.toMM(value);
             this.ignoreUpdate = false;
         }
         else {
@@ -147,7 +147,7 @@ export class Ellipse extends FilledShape {
         }
     }
     render() {
-        this.ctx.ellipse(MeasurementUtils.parseMeasurement(this.cx), MeasurementUtils.parseMeasurement(this.cy), MeasurementUtils.parseMeasurement(this.radiusX), MeasurementUtils.parseMeasurement(this.radiusY), 0, 0, 2 * Math.PI);
+        this.ctx.ellipse(Measurement.toMM(this.cx), Measurement.toMM(this.cy), Measurement.toMM(this.radiusX), Measurement.toMM(this.radiusY), 0, 0, 2 * Math.PI);
     }
     move(dx, dy) {
         this.mmX += dx;

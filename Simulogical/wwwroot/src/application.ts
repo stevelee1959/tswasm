@@ -1,6 +1,8 @@
 ﻿// Ensure the global declarations are included
 /// <reference path="./global.d.ts" />
 
+import * as Components from './components/components.js';
+
 async function waitForInitialization() {
     window.callPost = async function () {
         const result = await DotNet.invokeMethodAsync('Simulogical.Wasm', 'Ready');
@@ -54,14 +56,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const appProxy = new Application();
     window.appProxy = appProxy; // Set global reference
-    await appProxy.syncProperty('Property1'); // Sync initial value of Property1
-
-    const result2 = await appProxy.Method1();
-    console.log(result2);
-    const result3 = await appProxy.Method2();
-    console.log(result3);
-
-    appProxy.Property1 = "blah";
+    Components.start();
 });
 
 window.registerDotNetObject = function (dotNetObject: any) {
