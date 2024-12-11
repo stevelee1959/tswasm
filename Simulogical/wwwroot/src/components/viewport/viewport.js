@@ -131,8 +131,6 @@ export class Viewport extends BaseComponent {
         this.windowViewDiv = this.shadowRoot?.querySelector('.window-view');
         this.topRuler = this.shadowRoot?.querySelector('.top-ruler');
         this.leftRuler = this.shadowRoot?.querySelector('.left-ruler');
-        // Initialize the view size
-        this.updateView();
         // Observe changes to the window size
         this.windowResizeObserver = new ResizeObserver(() => this.debouncedUpdateView());
         this.windowResizeObserver.observe(this.windowDiv);
@@ -145,15 +143,8 @@ export class Viewport extends BaseComponent {
                 this.drawRulers();
             });
         }
-        // Add resize event listener to update rulers on window resize
-        window.addEventListener('resize', () => {
-            this.debouncedUpdateView();
-            this.drawRulers();
-        });
-        this.drawRulers();
     }
     onDisplayScaleChange() {
-        this.updateView();
     }
     debouncedUpdateView() {
         if (this.resizeTimeout) {
