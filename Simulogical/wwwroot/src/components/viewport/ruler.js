@@ -1,5 +1,5 @@
 export class Ruler {
-    static drawRuler(ctx, pixelLength, pixelsPerUnit, vertical, scrollOffset, scale) {
+    static drawRuler(ctx, maxValue, pixelLength, pixelsPerUnit, vertical, scrollOffset, scale) {
         const adjustedScale = Math.max(1, scale);
         const { numberOfGraduations, minorStepPixels, graduationsPerMajorStep, majorStepUnits, firstPos } = Ruler.calculateGraduations(pixelLength * adjustedScale, pixelsPerUnit, scrollOffset * adjustedScale);
         // Create an offscreen canvas
@@ -15,6 +15,10 @@ export class Ruler {
         for (let i = 0; i <= numberOfGraduations; i++) {
             const currentPos = firstPos + i * minorStepPixels;
             const isMajor = i % graduationsPerMajorStep === 0;
+            const labelValue = (majorStepCount * majorStepUnits);
+            if (labelValue > maxValue) {
+                break;
+            }
             offscreenCtx.beginPath();
             if (isMajor) {
                 offscreenCtx.strokeStyle = 'black';
@@ -28,7 +32,6 @@ export class Ruler {
                     offscreenCtx.lineTo(currentPos, 20);
                 }
                 offscreenCtx.stroke();
-                const labelValue = (majorStepCount * majorStepUnits);
                 const label = labelValue.toFixed(0);
                 if (vertical) {
                     offscreenCtx.save();

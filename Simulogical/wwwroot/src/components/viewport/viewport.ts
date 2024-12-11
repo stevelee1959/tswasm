@@ -266,27 +266,39 @@ export class Viewport extends BaseComponent {
                 this.topRuler.style.left = `${offsetX}px`;
                 this.leftRuler.style.top = `${offsetY}px`;
 
-                const pixelsPerUnit = this.pixelsPerMM * Measurement.unitConversionMap[Measurement.getUnit(this.viewWidth)];
+                const widthUnit = Measurement.unitConversionMap[Measurement.getUnit(this.viewWidth)];
+                const heightUnit = Measurement.unitConversionMap[Measurement.getUnit(this.viewHeight)]; 
+
+                const pixelsPerUnitWidth = this.pixelsPerMM * widthUnit;
+                const pixelsPerUnitHeight = this.pixelsPerMM * heightUnit
+
+                const viewWidthUnit = this.viewWidthMM  / widthUnit;
+                const viewHeightUnit = this.viewHeightMM / heightUnit;
+
+                const scrollLeft = this.windowViewDiv.scrollLeft * this.windowViewDiv.clientWidth / this.viewDiv.clientWidth;
+                const scrollTop = this.windowViewDiv.scrollTop * this.windowViewDiv.clientHeight / this.viewDiv.clientHeight;
 
                 // Draw the rulers using pixelsPerUnit
                 this.displayWidth =
                     Ruler.drawRuler(
-                    topRulerCtx,
-                    this.topRuler.width ,
-                    pixelsPerUnit,
-                    false,
-                    this.windowViewDiv.scrollLeft,
-                    this.scale
+                        topRulerCtx,
+                        viewWidthUnit,
+                        this.topRuler.width ,
+                        pixelsPerUnitWidth,
+                        false,
+                        scrollLeft,
+                        this.scale
                 );
 
                 this.displayHeight =
                     Ruler.drawRuler(
-                    leftRulerCtx,
-                    this.leftRuler.height ,
-                    pixelsPerUnit,
-                    true,
-                    this.windowViewDiv.scrollTop,
-                    this.scale
+                        leftRulerCtx,
+                        viewHeightUnit,
+                        this.leftRuler.height ,
+                        pixelsPerUnitHeight,
+                        true,
+                        scrollTop,
+                        this.scale
                 );
             }
         }

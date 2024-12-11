@@ -1,5 +1,5 @@
 ﻿export class Ruler {
-    static drawRuler(ctx: CanvasRenderingContext2D, pixelLength: number, pixelsPerUnit: number, vertical: boolean, scrollOffset: number, scale: number): number {
+    static drawRuler(ctx: CanvasRenderingContext2D, maxValue: number, pixelLength: number, pixelsPerUnit: number, vertical: boolean, scrollOffset: number, scale: number): number {
 
         const adjustedScale = Math.max(1, scale);
 
@@ -28,6 +28,11 @@
             const currentPos = firstPos + i * minorStepPixels;
             const isMajor = i % graduationsPerMajorStep === 0;
 
+            const labelValue = (majorStepCount * majorStepUnits);
+            if (labelValue > maxValue) {
+                break;
+            }
+
             offscreenCtx.beginPath();
             if (isMajor) {
                 offscreenCtx.strokeStyle = 'black';
@@ -42,7 +47,6 @@
                 }
                 offscreenCtx.stroke();
 
-                const labelValue = (majorStepCount * majorStepUnits);
                 const label = labelValue.toFixed(0);
 
                 if (vertical) {
@@ -145,4 +149,3 @@
         return normalized * magnitude;
     }
 }
-
