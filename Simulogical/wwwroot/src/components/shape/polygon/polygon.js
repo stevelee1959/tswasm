@@ -8,6 +8,9 @@ export class Polygon extends BaseShape {
         super.connectedCallback();
         this.updateFromCSS();
     }
+    static getBasePath() {
+        return 'src/components/shape';
+    }
     get points() {
         return this.getAttribute('points') || '';
     }

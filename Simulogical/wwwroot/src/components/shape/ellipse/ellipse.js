@@ -4,6 +4,9 @@ export class Ellipse extends FilledShape {
     static get observedAttributes() {
         return [...FilledShape.observedAttributes, 'cx', 'cy', 'radius-x', 'radius-y', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
+    static getBasePath() {
+        return 'src/components/shape';
+    }
     connectedCallback() {
         super.connectedCallback();
         this.updateFromCSS();

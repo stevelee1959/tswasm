@@ -7,6 +7,10 @@ export class Circle extends FilledShape {
         return [...FilledShape.observedAttributes, 'cx', 'cy', 'radius', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
 
+    static getBasePath(): string {
+        return 'src/components/shape';
+    }
+
     connectedCallback() {
         super.connectedCallback();
         this.updateFromCSS();

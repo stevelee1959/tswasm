@@ -4,6 +4,9 @@ export class Line extends LineShape {
     static get observedAttributes() {
         return [...LineShape.observedAttributes, 'x1', 'y1', 'x2', 'y2', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
+    static getBasePath() {
+        return 'src/components/shape';
+    }
     connectedCallback() {
         super.connectedCallback();
         this.updateFromCSS();

@@ -11,6 +11,9 @@ export class Polygon extends BaseShape {
         this.updateFromCSS();
     }
 
+    static getBasePath(): string {
+        return 'src/components/shape';
+    }
     get points(): string {
         return this.getAttribute('points') || '';
     }

@@ -4,6 +4,9 @@ export class Arc extends BaseShape {
     static get observedAttributes() {
         return [...BaseShape.observedAttributes, 'cx', 'cy', 'radius', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
+    static getBasePath() {
+        return 'src/components/shape';
+    }
     connectedCallback() {
         super.connectedCallback();
         this.updateFromCSS();

@@ -7,6 +7,9 @@ export class Rect extends FilledShape {
     static get observedAttributes() {
         return [...FilledShape.observedAttributes, 'x', 'y', 'width', 'height'];
     }
+    static getBasePath() {
+        return 'src/components/shape';
+    }
     get mmx() {
         return super.mmX;
     }

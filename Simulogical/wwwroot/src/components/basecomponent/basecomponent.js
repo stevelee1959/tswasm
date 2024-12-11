@@ -115,9 +115,6 @@ export class BaseComponent extends HTMLElement {
             .catch(() => false);
     }
     getBasePathForClass(currentClass) {
-        if (BaseComponent.shapeClasses.has(currentClass.name)) {
-            return `${BaseComponent.getBasePath()}/shape/${currentClass.name}`;
-        }
         return `${(currentClass.getBasePath ? currentClass.getBasePath() : BaseComponent.getBasePath())}/${currentClass.name}`;
     }
     static get observedAttributes() {
@@ -141,5 +138,4 @@ export class BaseComponent extends HTMLElement {
         this.pendingAttributeChanges = [];
     }
 }
-BaseComponent.shapeClasses = new Set(["Arc", "Line", "Bezier", "Polygon", "Rect", "Ellipse", "Circle", "FilledShape", "LineShape", "BaseShape"]);
 //# sourceMappingURL=basecomponent.js.map

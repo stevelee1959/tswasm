@@ -10,6 +10,10 @@ export class Rect extends FilledShape {
         return [...FilledShape.observedAttributes, 'x', 'y', 'width', 'height'];
     }
 
+    static getBasePath(): string {
+        return 'src/components/shape';
+    }
+
     get mmx() {
         return super.mmX;
     }

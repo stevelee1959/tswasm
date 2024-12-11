@@ -6,7 +6,6 @@ export abstract class BaseComponent extends HTMLElement {
     private shadowDomReadyPromise: Promise<void>;
     private resolveShadowDomReady: () => void;
     private childrenReady: Set<BaseComponent> = new Set();
-    private static shapeClasses: Set<string> = new Set(["Arc", "Line", "Bezier", "Polygon", "Rect", "Ellipse", "Circle", "FilledShape", "LineShape", "BaseShape"]);
 
     constructor() {
         super();
@@ -141,9 +140,6 @@ export abstract class BaseComponent extends HTMLElement {
     }
 
     private getBasePathForClass(currentClass: any): string {
-        if (BaseComponent.shapeClasses.has(currentClass.name)) {
-            return `${BaseComponent.getBasePath()}/shape/${currentClass.name}`;
-        }
         return `${(currentClass.getBasePath ? currentClass.getBasePath() : BaseComponent.getBasePath())}/${currentClass.name}`;
     }
 
