@@ -38,11 +38,6 @@ export class Polygon extends BaseShape {
     //    });
         this.ctx.closePath();
     }
-
-    public move(dx: number, dy: number) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 
 customElements.define('app-polygon', Polygon);

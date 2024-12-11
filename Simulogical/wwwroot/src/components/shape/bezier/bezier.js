@@ -186,10 +186,6 @@ export class Bezier extends BaseShape {
     render() {
         this.ctx.bezierCurveTo(Measurement.toMM(this.x1), Measurement.toMM(this.y1), Measurement.toMM(this.x2), Measurement.toMM(this.y2), Measurement.toMM(this.x3), Measurement.toMM(this.y3));
     }
-    move(dx, dy) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 customElements.define('app-bezier', Bezier);
 //# sourceMappingURL=bezier.js.map

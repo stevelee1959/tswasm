@@ -137,10 +137,6 @@ export class Rect extends FilledShape {
     render() {
         this.ctx.rect(Measurement.toMM(this.x), Measurement.toMM(this.y), Measurement.toMM(this.width), Measurement.toMM(this.height));
     }
-    move(dx, dy) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 customElements.define('app-rect', Rect);
 //# sourceMappingURL=rect.js.map

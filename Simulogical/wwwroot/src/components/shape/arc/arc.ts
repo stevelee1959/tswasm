@@ -169,11 +169,6 @@ export class Arc extends BaseShape {
             this.endAngle * Math.PI / 180
         );
     }
-
-    public move(dx: number, dy: number) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 
 customElements.define('app-arc', Arc);

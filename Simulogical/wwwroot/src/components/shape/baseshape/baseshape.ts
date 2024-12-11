@@ -3,8 +3,12 @@
 export abstract class BaseShape extends BaseComponent {
     public ctx: CanvasRenderingContext2D | null = null;
 
+    protected _centerX: number;
+    protected _centerY: number;
+
+
     static get observedAttributes() {
-        return ['rotate', 'transform', 'selected', 'stroke', 'stroke-width', 'stroke-dasharray', 'mmX', 'mmY', 'flip-horizontal', 'flip-vertical'];
+        return ['rotate', 'transform', 'selected', 'stroke', 'stroke-width', 'stroke-dasharray', 'flip-horizontal', 'flip-vertical'];
     }
 
     connectedCallback() {
@@ -15,11 +19,6 @@ export abstract class BaseShape extends BaseComponent {
     attributeChangedCallback(name: string, oldValue: string, newValue: string) {
         if (oldValue !== newValue && this.ctx) {
             this.draw(this.ctx);
-        }
-        if (name === 'mmX') {
-            this.mmX = newValue !== null ? Number(newValue) : 0;
-        } else if (name === 'mmY') {
-            this.mmY = newValue !== null ? Number(newValue) : 0;
         }
     }
 
@@ -111,25 +110,13 @@ export abstract class BaseShape extends BaseComponent {
         }
     }
 
-    get mmX(): number {
-        return this.hasAttribute('mmX') ? Number(this.getAttribute('mmX')) : 0;
-    }
+    abstract get centerX(): number;
 
-    set mmX(value: number) {
-        if (value !== this.mmX) {
-            this.setAttribute('mmX', value.toString());
-        }
-    }
+    abstract set centerX(value: number);
 
-    get mmY(): number {
-        return this.hasAttribute('mmY') ? Number(this.getAttribute('mmY')) : 0;
-    }
+    abstract get centerY(): number;
 
-    set mmY(value: number) {
-        if (value !== this.mmY) {
-            this.setAttribute('mmY', value.toString());
-        }
-    }
+    abstract set centerY(value: number);
 
     get flipHorizontal(): boolean {
         return this.hasAttribute('flip-horizontal');
@@ -160,8 +147,6 @@ export abstract class BaseShape extends BaseComponent {
             this.draw(this.ctx);
         }
     }
-
-    public abstract move(dx: number, dy: number): void;
 
     public draw(ctx: CanvasRenderingContext2D) {
         if (!(this.ctx = ctx)) {
@@ -228,6 +213,14 @@ export abstract class BaseShape extends BaseComponent {
     }
 
     protected abstract render(): void;
+
+    public move(dx: number, dy: number) {
+        this.mmX += dx;
+        this.mmY += dy;
+        if (this.ctx) {
+            this.draw(this.ctx);
+        }
+    }
 
     isPointInShape(ctx: CanvasRenderingContext2D, x: number, y: number): boolean {
         this.beginDraw(ctx);

@@ -195,6 +195,13 @@ export class BaseShape extends BaseComponent {
     applyFill(ctx) {
         ctx.fill();
     }
+    move(dx, dy) {
+        this.mmX += dx;
+        this.mmY += dy;
+        if (this.ctx) {
+            this.draw(this.ctx);
+        }
+    }
     isPointInShape(ctx, x, y) {
         this.beginDraw(ctx);
         this.render();

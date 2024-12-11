@@ -14,34 +14,32 @@ export class Rect extends FilledShape {
         return 'src/components/shape';
     }
 
-    get mmx() {
-        return super.mmX;
-    }
-
-    set mmX(value: number) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerX(): number {
+        if (!this._centerX) {
+            const x = Measurement.toMM(this.x);
+            const w = Measurement.toMM(this.width);
+            this._centerX = x + w / 2;
         }
-
-        super.mmX = value;
-        this.ignoreUpdate = true;
-        this.x = Measurement.updateFromMM(this.x, value);
-        this.ignoreUpdate = false;
+        return this._centerX;
     }
 
-    get mmY() {
-        return super.mmY;
+    set centerX(value: number) {
+        this.x = Measurement.deltaFromMM(this.x, value - this.centerX);
+        this._centerX = value;
     }
 
-    set mmY(value: number) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerY(): number {
+        if (!this._centerY) {
+            const y = Measurement.toMM(this.y);
+            const h = Measurement.toMM(this.height);
+            this._centerY = y + h / 2;
         }
+        return this._centerY;
+    }
 
-        super.mmY = value;
-        this.ignoreUpdate = true;
-        this.y = Measurement.updateFromMM(this.y, value);
-        this.ignoreUpdate = false;
+    set centerY(value: number) {
+        this.y = Measurement.deltaFromMM(this.y, value - this.centerY);
+        this._centerY = value;
     }
 
     get x(): string | null {
@@ -56,7 +54,7 @@ export class Rect extends FilledShape {
         if (value) {
             this.setAttribute('x', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('x');
@@ -78,7 +76,7 @@ export class Rect extends FilledShape {
         if (value) {
             this.setAttribute('y', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('y');
@@ -100,7 +98,7 @@ export class Rect extends FilledShape {
         if (value) {
             this.setAttribute('width', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('width');
@@ -122,7 +120,7 @@ export class Rect extends FilledShape {
         if (value) {
             this.setAttribute('height', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('height');
@@ -161,10 +159,6 @@ export class Rect extends FilledShape {
         this.ctx.rect(Measurement.toMM(this.x), Measurement.toMM(this.y), Measurement.toMM(this.width), Measurement.toMM(this.height));
     }
 
-    public move(dx: number, dy: number) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 
 customElements.define('app-rect', Rect);

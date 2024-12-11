@@ -220,11 +220,6 @@ export class Bezier extends BaseShape {
             Measurement.toMM(this.x3), Measurement.toMM(this.y3),
         );
     }
-
-    public move(dx: number, dy: number) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 
 customElements.define('app-bezier', Bezier);

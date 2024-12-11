@@ -191,11 +191,5 @@ export class Ellipse extends FilledShape {
             2 * Math.PI
         );
     }
-
-    public move(dx: number, dy: number) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
-
 }
 customElements.define('app-ellipse', Ellipse);

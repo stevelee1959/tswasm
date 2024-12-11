@@ -32,10 +32,6 @@ export class Polygon extends BaseShape {
         //    });
         this.ctx.closePath();
     }
-    move(dx, dy) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 customElements.define('app-polygon', Polygon);
 //# sourceMappingURL=polygon.js.map

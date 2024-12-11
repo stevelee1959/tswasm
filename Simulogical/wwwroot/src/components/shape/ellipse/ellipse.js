@@ -152,10 +152,6 @@ export class Ellipse extends FilledShape {
     render() {
         this.ctx.ellipse(Measurement.toMM(this.cx), Measurement.toMM(this.cy), Measurement.toMM(this.radiusX), Measurement.toMM(this.radiusY), 0, 0, 2 * Math.PI);
     }
-    move(dx, dy) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 customElements.define('app-ellipse', Ellipse);
 //# sourceMappingURL=ellipse.js.map

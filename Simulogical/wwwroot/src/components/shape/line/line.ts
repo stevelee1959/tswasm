@@ -163,11 +163,6 @@ export class Line extends LineShape {
         this.ctx.moveTo(Measurement.toMM(this.x1), Measurement.toMM(this.y1));
         this.ctx.lineTo(Measurement.toMM(this.x2), Measurement.toMM(this.y2));
     }
-
-    public move(dx: number, dy: number) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 
 

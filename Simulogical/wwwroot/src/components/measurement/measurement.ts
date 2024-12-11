@@ -53,5 +53,11 @@
         value = value ?? "0mm";
         return `${(mm * Measurement.getUnitFactor(value)).toFixed(2)}${Measurement.getUnit(value)}`;
     }
+
+    public static deltaFromMM(value: string | null, deltaMM: number): string {
+        value = value ?? "0mm";
+        return `${((Measurement.toMM(value) + deltaMM) * Measurement.getUnitFactor(value)).toFixed(2)}${Measurement.getUnit(value)}`;
+    }
+
 }
 

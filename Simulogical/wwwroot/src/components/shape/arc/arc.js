@@ -134,10 +134,6 @@ export class Arc extends BaseShape {
     render() {
         this.ctx.arc(Measurement.toMM(this.cx), Measurement.toMM(this.cy), Measurement.toMM(this.radius), this.startAngle * Math.PI / 180, this.endAngle * Math.PI / 180);
     }
-    move(dx, dy) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 customElements.define('app-arc', Arc);
 //# sourceMappingURL=arc.js.map

@@ -134,10 +134,6 @@ export class Circle extends FilledShape {
     render() {
         this.ctx.arc(Measurement.toMM(this.cx), Measurement.toMM(this.cy), Measurement.toMM(this.radius), 0, 2 * Math.PI);
     }
-    move(dx, dy) {
-        this.mmX += dx;
-        this.mmY += dy;
-    }
 }
 customElements.define('app-circle', Circle);
 //# sourceMappingURL=circle.js.map
