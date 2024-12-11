@@ -156,6 +156,8 @@ export class Viewport extends BaseComponent {
         this.topRuler = this.shadowRoot?.querySelector('.top-ruler') as HTMLCanvasElement;
         this.leftRuler = this.shadowRoot?.querySelector('.left-ruler') as HTMLCanvasElement;
 
+        // Initialize the view size
+        this.updateView();
 
         // Observe changes to the window size
         this.windowResizeObserver = new ResizeObserver(() => this.debouncedUpdateView());
@@ -171,9 +173,18 @@ export class Viewport extends BaseComponent {
                 this.drawRulers();
             });
         }
+
+        // Add resize event listener to update rulers on window resize
+        window.addEventListener('resize', () => {
+            this.debouncedUpdateView();
+            this.drawRulers();
+        });
+
+        this.drawRulers();
     }
 
     protected onDisplayScaleChange(): void {
+        this.updateView();
     }
 
     private debouncedUpdateView(): void {
@@ -191,7 +202,7 @@ export class Viewport extends BaseComponent {
             this.viewHeightMM = Measurement.toMM(this.viewHeight);
 
             // Calculate pixels per mm based on scale and window size
-            this._pixelsPerMM = ((this.windowDiv.clientWidth - this.leftRuler.width) / this.viewWidthMM) * this.scale * window.devicePixelRatio;
+            this._pixelsPerMM = ((this.windowDiv.clientWidth - this.leftRuler.width) / this.viewWidthMM) * this.scale;
 
             // Calculate view dimensions in pixels
             const viewDivWidth = this.viewWidthMM * this._pixelsPerMM;
