@@ -11,29 +11,25 @@ export class Circle extends FilledShape {
         super.connectedCallback();
         this.updateFromCSS();
     }
-    get mmx() {
-        return super.mmX;
-    }
-    set mmX(value) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerX() {
+        if (!this._centerX) {
+            this._centerX = Measurement.toMM(this.cx);
         }
-        super.mmX = value;
-        this.ignoreUpdate = true;
-        this.cx = Measurement.updateFromMM(this.cx, value);
-        this.ignoreUpdate = false;
+        return this._centerX;
     }
-    get mmY() {
-        return super.mmY;
+    set centerX(value) {
+        this.cx = Measurement.deltaFromMM(this.cx, value - this.centerX);
+        this._centerX = value;
     }
-    set mmY(value) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerY() {
+        if (!this._centerY) {
+            this._centerY = Measurement.toMM(this.cy);
         }
-        super.mmY = value;
-        this.ignoreUpdate = true;
-        this.cy = Measurement.updateFromMM(this.cy, value);
-        this.ignoreUpdate = false;
+        return this._centerY;
+    }
+    set centerY(value) {
+        this.cy = Measurement.deltaFromMM(this.cy, value - this.centerY);
+        this._centerY = value;
     }
     get cx() {
         return this.getAttribute('cx') || '0mm';
@@ -45,7 +41,7 @@ export class Circle extends FilledShape {
         if (value) {
             this.setAttribute('cx', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         }
         else {
@@ -65,7 +61,7 @@ export class Circle extends FilledShape {
         if (value) {
             this.setAttribute('cy', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         }
         else {
@@ -117,9 +113,11 @@ export class Circle extends FilledShape {
         const endAngle = style.getPropertyValue('--end-angle');
         if (cxValue) {
             this.cx = cxValue;
+            this._centerX = undefined;
         }
         if (cyValue) {
             this.cy = cyValue;
+            this._centerY = undefined;
         }
         if (radius) {
             this.radius = radius;

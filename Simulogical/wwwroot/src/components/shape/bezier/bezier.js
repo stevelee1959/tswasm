@@ -11,29 +11,31 @@ export class Bezier extends BaseShape {
         super.connectedCallback();
         this.updateFromCSS();
     }
-    get mmx() {
-        return super.mmX;
-    }
-    set mmX(value) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerX() {
+        if (this._centerX === undefined) {
+            const pointsArray = this.parsePoints();
+            const xValues = pointsArray.map(point => point.x);
+            this._centerX = (Math.min(...xValues) + Math.max(...xValues)) / 2;
         }
-        super.mmX = value;
-        this.ignoreUpdate = true;
-        this.x1 = Measurement.updateFromMM(this.x1, value);
-        this.ignoreUpdate = false;
+        return this._centerX;
     }
-    get mmY() {
-        return super.mmY;
+    set centerX(value) {
+        const deltaX = value - this.centerX;
+        this.updatePoints(deltaX, 0);
+        this._centerX = value;
     }
-    set mmY(value) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerY() {
+        if (this._centerY === undefined) {
+            const pointsArray = this.parsePoints();
+            const yValues = pointsArray.map(point => point.y);
+            this._centerY = (Math.min(...yValues) + Math.max(...yValues)) / 2;
         }
-        super.mmY = value;
-        this.ignoreUpdate = true;
-        this.y1 = Measurement.updateFromMM(this.y1, value);
-        this.ignoreUpdate = false;
+        return this._centerY;
+    }
+    set centerY(value) {
+        const deltaY = value - this.centerY;
+        this.updatePoints(0, deltaY);
+        this._centerY = value;
     }
     get x1() {
         return this.getAttribute('x1') || '0mm';
@@ -45,7 +47,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('x1', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         }
         else {
@@ -65,7 +67,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('y1', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         }
         else {
@@ -85,7 +87,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('x2', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         }
         else {
@@ -105,7 +107,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('y2', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         }
         else {
@@ -125,7 +127,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('x3', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         }
         else {
@@ -145,7 +147,7 @@ export class Bezier extends BaseShape {
         if (value) {
             this.setAttribute('y3', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         }
         else {
@@ -154,6 +156,22 @@ export class Bezier extends BaseShape {
         if (this.ctx) {
             this.draw(this.ctx);
         }
+    }
+    parsePoints() {
+        return [
+            { x: Measurement.toMM(this.x1), y: Measurement.toMM(this.y1) },
+            { x: Measurement.toMM(this.x2), y: Measurement.toMM(this.y2) },
+            { x: Measurement.toMM(this.x3), y: Measurement.toMM(this.y3) }
+        ];
+    }
+    updatePoints(deltaX, deltaY) {
+        const points = this.parsePoints();
+        this.x1 = Measurement.deltaFromMM(points[0].x.toString(), deltaX);
+        this.y1 = Measurement.deltaFromMM(points[0].y.toString(), deltaY);
+        this.x2 = Measurement.deltaFromMM(points[1].x.toString(), deltaX);
+        this.y2 = Measurement.deltaFromMM(points[1].y.toString(), deltaY);
+        this.x3 = Measurement.deltaFromMM(points[2].x.toString(), deltaX);
+        this.y3 = Measurement.deltaFromMM(points[2].y.toString(), deltaY);
     }
     updateFromCSS() {
         super.updateFromCSS();
@@ -166,21 +184,27 @@ export class Bezier extends BaseShape {
         const y3Value = style.getPropertyValue('--y3');
         if (x1Value) {
             this.x1 = x1Value;
+            this._centerX = undefined;
         }
         if (y1Value) {
             this.y1 = y1Value;
+            this._centerY = undefined;
         }
         if (x2Value) {
             this.x2 = x2Value;
+            this._centerX = undefined;
         }
         if (y2Value) {
             this.y2 = y2Value;
+            this._centerY = undefined;
         }
         if (x3Value) {
             this.x3 = x3Value;
+            this._centerX = undefined;
         }
         if (y3Value) {
             this.y3 = y3Value;
+            this._centerY = undefined;
         }
     }
     render() {

@@ -215,8 +215,8 @@ export abstract class BaseShape extends BaseComponent {
     protected abstract render(): void;
 
     public move(dx: number, dy: number) {
-        this.mmX += dx;
-        this.mmY += dy;
+        this.centerX += dx;
+        this.centerY += dy;
         if (this.ctx) {
             this.draw(this.ctx);
         }

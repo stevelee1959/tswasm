@@ -16,36 +16,29 @@ export class Ellipse extends FilledShape {
         this.updateFromCSS();
     }
 
-    get mmx() {
-        return super.mmX;
-    }
-
-    set mmX(value: number) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerX(): number {
+        if (!this._centerX) {
+            this._centerX = Measurement.toMM(this.cx);
         }
-
-        super.mmX = value;
-        this.ignoreUpdate = true;
-        this.cx = Measurement.updateFromMM(this.cx, value);
-        this.ignoreUpdate = false;
+        return this._centerX;
     }
 
-    get mmY() {
-        return super.mmY;
+    set centerX(value: number) {
+        this.cx = Measurement.deltaFromMM(this.cx, value - this.centerX);
+        this._centerX = value;
     }
 
-    set mmY(value: number) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerY(): number {
+        if (!this._centerY) {
+            this._centerY = Measurement.toMM(this.cy);
         }
-
-        super.mmY = value;
-        this.ignoreUpdate = true;
-        this.cy = Measurement.updateFromMM(this.cy, value);
-        this.ignoreUpdate = false;
+        return this._centerY;
     }
 
+    set centerY(value: number) {
+        this.cy = Measurement.deltaFromMM(this.cy, value - this.centerY);
+        this._centerY = value;
+    }
     get cx(): string | null {
         return this.getAttribute('cx') || '0mm';
     }
@@ -58,7 +51,7 @@ export class Ellipse extends FilledShape {
         if (value) {
             this.setAttribute('cx', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('cx');
@@ -80,7 +73,7 @@ export class Ellipse extends FilledShape {
         if (value) {
             this.setAttribute('cy', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('cy');
@@ -156,10 +149,12 @@ export class Ellipse extends FilledShape {
 
         if (cxValue) {
             this.cx = cxValue;
+            this._centerX = undefined;
         }
 
         if (cyValue) {
             this.cy = cyValue;
+            this._centerY = undefined;
         }
 
         if (radiusX) {

@@ -38,6 +38,10 @@ export class Measurement {
         value = value ?? "0mm";
         return `${(mm * Measurement.getUnitFactor(value)).toFixed(2)}${Measurement.getUnit(value)}`;
     }
+    static deltaFromMM(value, deltaMM) {
+        value = value ?? "0mm";
+        return `${((Measurement.toMM(value) + deltaMM) * Measurement.getUnitFactor(value)).toFixed(2)}${Measurement.getUnit(value)}`;
+    }
 }
 // Conversion map for units to their factors
 Measurement.unitConversionMap = {

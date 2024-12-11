@@ -15,35 +15,37 @@ export class Line extends LineShape {
         this.updateFromCSS();
     }
 
-    get mmx() {
-        return super.mmX;
-    }
-
-    set mmX(value: number) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerX(): number {
+        if (!this._centerX) {
+            const x1 = Measurement.toMM(this.x1);
+            const x2 = Measurement.toMM(this.x2);
+            this._centerX = (x1 + x2) / 2;
         }
-
-        super.mmX = value;
-        this.ignoreUpdate = true;
-        this.x1 = Measurement.updateFromMM(this.x1, value);
-        this.ignoreUpdate = false;
+        return this._centerX;
     }
 
-    get mmY() {
-        return super.mmY;
+    set centerX(value: number) {
+        this.x1 = Measurement.deltaFromMM(this.x1, value - this.centerX);
+        this.x2 = Measurement.deltaFromMM(this.x2, value - this.centerX);
+        this._centerX = value;
     }
 
-    set mmY(value: number) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerY(): number {
+        if (!this._centerY) {
+            const y1 = Measurement.toMM(this.y1);
+            const y2 = Measurement.toMM(this.y2);
+            this._centerY = (y1 + y2) / 2;
         }
-
-        super.mmY = value;
-        this.ignoreUpdate = true;
-        this.y1 = Measurement.updateFromMM(this.y1, value);
-        this.ignoreUpdate = false;
+        return this._centerY;
     }
+
+    set centerY(value: number) {
+        this.y1 = Measurement.deltaFromMM(this.y1, value - this.centerY);
+        this.y2 = Measurement.deltaFromMM(this.y2, value - this.centerY);
+        this._centerY = value;
+    }
+
+
 
     get x1(): string | null {
         return this.getAttribute('x1') || '0mm';
@@ -57,7 +59,7 @@ export class Line extends LineShape {
         if (value) {
             this.setAttribute('x1', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('x1');
@@ -79,7 +81,7 @@ export class Line extends LineShape {
         if (value) {
             this.setAttribute('y1', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('y1');
@@ -101,7 +103,7 @@ export class Line extends LineShape {
         if (value) {
             this.setAttribute('x2', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('x2');
@@ -123,7 +125,7 @@ export class Line extends LineShape {
         if (value) {
             this.setAttribute('y2', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('y2');
@@ -143,18 +145,22 @@ export class Line extends LineShape {
 
         if (x1Value) {
             this.x1 = x1Value;
+            this._centerX = undefined;
         }
 
         if (y1Value) {
             this.y1 = y1Value;
+            this._centerY = undefined;
         }
 
         if (x2Value) {
             this.x2 = x2Value;
+            this._centerX = undefined;
         }
 
         if (y2Value) {
             this.y2 = y2Value;
+            this._centerY = undefined;
         }
     }
 

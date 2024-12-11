@@ -135,10 +135,12 @@ export class Circle extends FilledShape {
 
         if (cxValue) {
             this.cx = cxValue;
+            this._centerX = undefined;
         }
 
         if (cyValue) {
             this.cy = cyValue;
+            this._centerY = undefined;
         }
 
         if (radius) {

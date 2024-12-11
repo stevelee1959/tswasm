@@ -140,10 +140,12 @@ export class Rect extends FilledShape {
 
         if (x) {
             this.x = x;
+            this._centerX = undefined;
         }
 
         if (y) {
             this.y = y;
+            this._centerY = undefined;
         }
 
         if (width) {

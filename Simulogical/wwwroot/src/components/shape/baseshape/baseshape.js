@@ -6,7 +6,7 @@ export class BaseShape extends BaseComponent {
         this.ignoreUpdate = false;
     }
     static get observedAttributes() {
-        return ['rotate', 'transform', 'selected', 'stroke', 'stroke-width', 'stroke-dasharray', 'mmX', 'mmY', 'flip-horizontal', 'flip-vertical'];
+        return ['rotate', 'transform', 'selected', 'stroke', 'stroke-width', 'stroke-dasharray', 'flip-horizontal', 'flip-vertical'];
     }
     connectedCallback() {
         super.connectedCallback();
@@ -15,12 +15,6 @@ export class BaseShape extends BaseComponent {
     attributeChangedCallback(name, oldValue, newValue) {
         if (oldValue !== newValue && this.ctx) {
             this.draw(this.ctx);
-        }
-        if (name === 'mmX') {
-            this.mmX = newValue !== null ? Number(newValue) : 0;
-        }
-        else if (name === 'mmY') {
-            this.mmY = newValue !== null ? Number(newValue) : 0;
         }
     }
     get rotate() {
@@ -102,22 +96,6 @@ export class BaseShape extends BaseComponent {
             this.draw(this.ctx);
         }
     }
-    get mmX() {
-        return this.hasAttribute('mmX') ? Number(this.getAttribute('mmX')) : 0;
-    }
-    set mmX(value) {
-        if (value !== this.mmX) {
-            this.setAttribute('mmX', value.toString());
-        }
-    }
-    get mmY() {
-        return this.hasAttribute('mmY') ? Number(this.getAttribute('mmY')) : 0;
-    }
-    set mmY(value) {
-        if (value !== this.mmY) {
-            this.setAttribute('mmY', value.toString());
-        }
-    }
     get flipHorizontal() {
         return this.hasAttribute('flip-horizontal');
     }
@@ -196,8 +174,8 @@ export class BaseShape extends BaseComponent {
         ctx.fill();
     }
     move(dx, dy) {
-        this.mmX += dx;
-        this.mmY += dy;
+        this.centerX += dx;
+        this.centerY += dy;
         if (this.ctx) {
             this.draw(this.ctx);
         }

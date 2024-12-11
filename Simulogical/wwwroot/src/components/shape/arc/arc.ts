@@ -2,6 +2,7 @@
 import { Measurement } from '../../measurement/measurement.js';
 
 export class Arc extends BaseShape {
+
     static get observedAttributes() {
         return [...BaseShape.observedAttributes, 'cx', 'cy', 'radius', 'start-angle', 'end-angle', 'rotate', 'transform', 'selected', 'stroke', 'stroke-width'];
     }
@@ -15,34 +16,28 @@ export class Arc extends BaseShape {
         this.updateFromCSS();
     }
 
-    get mmx() {
-        return super.mmX;
-    }
-
-    set mmX(value: number) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerX(): number {
+        if (!this._centerX) {
+            this._centerX = Measurement.toMM(this.cx);
         }
-
-        super.mmX = value;
-        this.ignoreUpdate = true;
-        this.cx = Measurement.updateFromMM(this.cx, value);
-        this.ignoreUpdate = false;
+        return this._centerX;
     }
 
-    get mmY() {
-        return super.mmY;
+    set centerX(value: number) {
+        this.cx = Measurement.deltaFromMM(this.cx, value - this.centerX);
+        this._centerX = value;
     }
 
-    set mmY(value: number) {
-        if (this.ignoreUpdate) {
-            return;
+    get centerY(): number {
+        if (!this._centerY) {
+            this._centerY = Measurement.toMM(this.cy);
         }
+        return this._centerY;
+    }
 
-        super.mmY = value;
-        this.ignoreUpdate = true;
-        this.cy = Measurement.updateFromMM(this.cy, value);
-        this.ignoreUpdate = false;
+    set centerY(value: number) {
+        this.cy = Measurement.deltaFromMM(this.cy, value - this.centerY);
+        this._centerY = value;
     }
 
     get cx(): string | null {
@@ -57,7 +52,7 @@ export class Arc extends BaseShape {
         if (value) {
             this.setAttribute('cx', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerX = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('cx');
@@ -65,7 +60,7 @@ export class Arc extends BaseShape {
         if (this.ctx) {
             this.draw(this.ctx);
         }
-    }   
+    }
 
     get cy(): string | null {
         return this.getAttribute('cy') || '0mm';
@@ -79,7 +74,7 @@ export class Arc extends BaseShape {
         if (value) {
             this.setAttribute('cy', value);
             this.ignoreUpdate = true;
-            this.mmX = Measurement.toMM(value);
+            this._centerY = undefined;
             this.ignoreUpdate = false;
         } else {
             this.removeAttribute('cy');
@@ -104,7 +99,6 @@ export class Arc extends BaseShape {
         }
     }
 
-
     get startAngle(): number {
         return Number(this.getAttribute('start-angle')) || 0;
     }
@@ -128,7 +122,6 @@ export class Arc extends BaseShape {
     }
 
     protected updateFromCSS() {
-
         super.updateFromCSS();
 
         const style = getComputedStyle(this);
@@ -140,10 +133,12 @@ export class Arc extends BaseShape {
 
         if (cxValue) {
             this.cx = cxValue;
+            this._centerX = undefined;
         }
 
         if (cyValue) {
             this.cy = cyValue;
+            this._centerY = undefined;
         }
 
         if (radius) {
@@ -157,7 +152,6 @@ export class Arc extends BaseShape {
         if (endAngle) {
             this.endAngle = Number(endAngle) || 0;
         }
-
     }
 
     protected render() {

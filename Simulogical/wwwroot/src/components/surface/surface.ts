@@ -90,8 +90,8 @@ export class Surface extends Viewport {
         }
 
         // Calculate the offset required to move the shape to the surface's mmX and mmY values
-        const dx = this.mmX - (shape.mmX || 0);
-        const dy = this.mmY - (shape.mmY || 0);
+        const dx = this.mmX - shape.centerX;
+        const dy = this.mmY - shape.centerY;
 
         // Move the shape using the calculated offset
         shape.move(dx, dy);
@@ -128,7 +128,7 @@ export class Surface extends Viewport {
         // Draw the shapes on the offscreen canvas
         this.shapes.forEach(shape => {
             this.offscreenCtx.save();
-            this.offscreenCtx.translate(shape.mmX, shape.mmY);
+            this.offscreenCtx.translate(shape.centerX, shape.centerY);
 
             if (shape.flipHorizontal) {
                 this.offscreenCtx.scale(-1, 1);
@@ -139,7 +139,7 @@ export class Surface extends Viewport {
             }
 
             this.offscreenCtx.rotate(shape.rotate * Math.PI / 180);
-            this.offscreenCtx.translate(-shape.mmX, -shape.mmY);
+            this.offscreenCtx.translate(-shape.centerX, -shape.centerY);
             this.beginDrawShape(this.offscreenCtx, shape);
 
             shape.draw(this.offscreenCtx);
@@ -204,7 +204,7 @@ export class Surface extends Viewport {
 
         this.shapes.forEach(shape => {
             this.offscreenCtx.save();
-            this.offscreenCtx.translate(shape.mmX, shape.mmY);
+            this.offscreenCtx.translate(shape.centerX, shape.centerY);
             if (shape.flipHorizontal) {
                 this.offscreenCtx.scale(-1, 1);
             }
@@ -212,7 +212,7 @@ export class Surface extends Viewport {
                 this.offscreenCtx.scale(1, -1);
             }
             this.offscreenCtx.rotate(shape.rotate * Math.PI / 180);
-            this.offscreenCtx.translate(-shape.mmX, -shape.mmY);
+            this.offscreenCtx.translate(-shape.centerX, -shape.centerY);
             const inShape = shape.isPointInShape(this.offscreenCtx, mouseX, mouseY);
             this.offscreenCtx.restore();
 
