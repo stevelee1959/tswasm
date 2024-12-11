@@ -51,7 +51,7 @@ export class Viewport extends BaseComponent {
     }
     // Public property to get/set the scale attribute
     get scale() {
-        return this.getAttribute('scale') ? parseFloat(this.getAttribute('scale')) : 1;
+        return this.getAttribute('scale') ? Number(this.getAttribute('scale')) : 1;
     }
     set scale(value) {
         if (this.scale !== value) {
@@ -142,15 +142,15 @@ export class Viewport extends BaseComponent {
         // Add scroll event listener to update rulers on scroll
         if (this.windowViewDiv) {
             this.windowViewDiv.addEventListener('scroll', () => {
-                this.drawRulers(this.viewWidthMM, this.viewHeightMM, this._pixelsPerMM, this.windowViewDiv.scrollLeft, this.windowViewDiv.scrollTop);
+                this.drawRulers();
             });
         }
         // Add resize event listener to update rulers on window resize
         window.addEventListener('resize', () => {
             this.debouncedUpdateView();
-            this.drawRulers(this.viewWidthMM, this.viewHeightMM, this._pixelsPerMM, this.windowViewDiv.scrollLeft, this.windowViewDiv.scrollTop);
+            this.drawRulers();
         });
-        this.drawRulers(this.viewWidthMM, this.viewHeightMM, this._pixelsPerMM, this.windowViewDiv.scrollLeft, this.windowViewDiv.scrollTop);
+        this.drawRulers();
     }
     onDisplayScaleChange() {
         this.updateView();
@@ -188,12 +188,12 @@ export class Viewport extends BaseComponent {
                 this.viewDiv.style.transform = 'none';
             }
             // Draw the rulers
-            this.drawRulers(this.viewWidthMM, this.viewHeightMM, this._pixelsPerMM);
+            this.drawRulers();
             // Update the viewport size display
-            this.updateViewportSizeDisplay(viewDivWidth, viewDivHeight);
+            this.updateViewportSizeDisplay();
         }
     }
-    drawRulers(viewWidthMM, viewHeightMM, pixelsPerMM, scrollLeft = 0, scrollTop = 0) {
+    drawRulers() {
         if (this.topRuler && this.leftRuler) {
             const topRulerCtx = this.topRuler.getContext('2d');
             const leftRulerCtx = this.leftRuler.getContext('2d');
@@ -219,27 +219,20 @@ export class Viewport extends BaseComponent {
                 // Apply the offsets to the ruler canvases
                 this.topRuler.style.left = `${offsetX}px`;
                 this.leftRuler.style.top = `${offsetY}px`;
-                // Convert viewWidthMM and viewHeightMM to the appropriate units
-                const viewWidthAttr = this.getAttribute('view-width');
-                const viewHeightAttr = this.getAttribute('view-height');
-                const widthUnit = viewWidthAttr ? Measurement.getUnit(viewWidthAttr) : 'mm';
-                const heightUnit = viewHeightAttr ? Measurement.getUnit(viewHeightAttr) : 'mm';
-                const viewWidth = viewWidthMM * this.scale / Measurement.unitConversionMap[widthUnit];
-                const viewHeight = viewHeightMM * this.scale / Measurement.unitConversionMap[heightUnit];
-                const pixelsPerUnit = pixelsPerMM * Measurement.unitConversionMap[widthUnit];
+                const pixelsPerUnit = this.pixelsPerMM * Measurement.unitConversionMap[Measurement.getUnit(this.viewWidth)];
                 // Draw the rulers using pixelsPerUnit
-                this.displayWidth = Ruler.drawRuler(topRulerCtx, this.topRuler.width, viewWidth, pixelsPerUnit, false, scrollLeft, this.scale);
-                this.displayHeight = Ruler.drawRuler(leftRulerCtx, this.leftRuler.height, viewHeight, pixelsPerUnit, true, scrollTop, this.scale);
+                this.displayWidth =
+                    Ruler.drawRuler(topRulerCtx, this.topRuler.width, pixelsPerUnit, false, this.windowViewDiv.scrollLeft, this.scale);
+                this.displayHeight =
+                    Ruler.drawRuler(leftRulerCtx, this.leftRuler.height, pixelsPerUnit, true, this.windowViewDiv.scrollTop, this.scale);
             }
         }
     }
-    updateViewportSizeDisplay(viewDivWidth, viewDivHeight) {
+    updateViewportSizeDisplay() {
         const viewportSizeElement = document.getElementById('viewport-size');
         if (viewportSizeElement) {
-            const viewWidthAttr = this.getAttribute('view-width');
-            const viewHeightAttr = this.getAttribute('view-height');
-            const widthUnit = viewWidthAttr ? Measurement.getUnit(viewWidthAttr) : 'mm';
-            const heightUnit = viewHeightAttr ? Measurement.getUnit(viewHeightAttr) : 'mm';
+            const widthUnit = Measurement.getUnit(this.viewWidth);
+            const heightUnit = Measurement.getUnit(this.viewHeight);
             const widthInUnits = this.viewWidthMM / Measurement.unitConversionMap[widthUnit];
             const heightInUnits = this.viewHeightMM / Measurement.unitConversionMap[heightUnit];
             viewportSizeElement.style.whiteSpace = 'nowrap';

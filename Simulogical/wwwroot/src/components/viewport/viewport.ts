@@ -64,7 +64,7 @@ export class Viewport extends BaseComponent {
 
     // Public property to get/set the scale attribute
     public get scale(): number {
-        return this.getAttribute('scale') ? parseFloat(this.getAttribute('scale')!) : 1;
+        return this.getAttribute('scale') ? Number(this.getAttribute('scale')) : 1;
     }
 
     public set scale(value: number) {
@@ -170,17 +170,17 @@ export class Viewport extends BaseComponent {
         // Add scroll event listener to update rulers on scroll
         if (this.windowViewDiv) {
             this.windowViewDiv.addEventListener('scroll', () => {
-                this.drawRulers(this.viewWidthMM, this.viewHeightMM, this._pixelsPerMM, this.windowViewDiv.scrollLeft, this.windowViewDiv.scrollTop);
+                this.drawRulers();
             });
         }
 
         // Add resize event listener to update rulers on window resize
         window.addEventListener('resize', () => {
             this.debouncedUpdateView();
-            this.drawRulers(this.viewWidthMM, this.viewHeightMM, this._pixelsPerMM, this.windowViewDiv.scrollLeft, this.windowViewDiv.scrollTop);
+            this.drawRulers();
         });
 
-        this.drawRulers(this.viewWidthMM, this.viewHeightMM, this._pixelsPerMM, this.windowViewDiv.scrollLeft, this.windowViewDiv.scrollTop);
+        this.drawRulers();
     }
 
     protected onDisplayScaleChange(): void {
@@ -225,14 +225,14 @@ export class Viewport extends BaseComponent {
             }
 
             // Draw the rulers
-            this.drawRulers(this.viewWidthMM, this.viewHeightMM, this._pixelsPerMM);
+            this.drawRulers();
 
             // Update the viewport size display
-            this.updateViewportSizeDisplay(viewDivWidth, viewDivHeight);
+            this.updateViewportSizeDisplay();
         }
     }
 
-    private drawRulers(viewWidthMM: number, viewHeightMM: number, pixelsPerMM: number, scrollLeft: number = 0, scrollTop: number = 0): void {
+    private drawRulers(): void {
         if (this.topRuler && this.leftRuler) {
             const topRulerCtx = this.topRuler.getContext('2d');
             const leftRulerCtx = this.leftRuler.getContext('2d');
@@ -266,46 +266,37 @@ export class Viewport extends BaseComponent {
                 this.topRuler.style.left = `${offsetX}px`;
                 this.leftRuler.style.top = `${offsetY}px`;
 
-                // Convert viewWidthMM and viewHeightMM to the appropriate units
-                const viewWidthAttr = this.getAttribute('view-width');
-                const viewHeightAttr = this.getAttribute('view-height');
-                const widthUnit = viewWidthAttr ? Measurement.getUnit(viewWidthAttr) : 'mm';
-                const heightUnit = viewHeightAttr ? Measurement.getUnit(viewHeightAttr) : 'mm';
-
-                const viewWidth = viewWidthMM  * this.scale / Measurement.unitConversionMap[widthUnit];
-                const viewHeight = viewHeightMM * this.scale / Measurement.unitConversionMap[heightUnit];
-                const pixelsPerUnit = pixelsPerMM * Measurement.unitConversionMap[widthUnit];
+                const pixelsPerUnit = this.pixelsPerMM * Measurement.unitConversionMap[Measurement.getUnit(this.viewWidth)];
 
                 // Draw the rulers using pixelsPerUnit
-                this.displayWidth = Ruler.drawRuler(
+                this.displayWidth =
+                    Ruler.drawRuler(
                     topRulerCtx,
                     this.topRuler.width ,
-                    viewWidth,
                     pixelsPerUnit,
                     false,
-                    scrollLeft,
+                    this.windowViewDiv.scrollLeft,
                     this.scale
                 );
-                this.displayHeight = Ruler.drawRuler(
+
+                this.displayHeight =
+                    Ruler.drawRuler(
                     leftRulerCtx,
                     this.leftRuler.height ,
-                    viewHeight,
                     pixelsPerUnit,
                     true,
-                    scrollTop,
+                    this.windowViewDiv.scrollTop,
                     this.scale
                 );
             }
         }
     }
 
-    private updateViewportSizeDisplay(viewDivWidth: number, viewDivHeight: number): void {
+    private updateViewportSizeDisplay(): void {
         const viewportSizeElement = document.getElementById('viewport-size');
         if (viewportSizeElement) {
-            const viewWidthAttr = this.getAttribute('view-width');
-            const viewHeightAttr = this.getAttribute('view-height');
-            const widthUnit = viewWidthAttr ? Measurement.getUnit(viewWidthAttr) : 'mm';
-            const heightUnit = viewHeightAttr ? Measurement.getUnit(viewHeightAttr) : 'mm';
+            const widthUnit = Measurement.getUnit(this.viewWidth);
+            const heightUnit = Measurement.getUnit(this.viewHeight);
 
             const widthInUnits = this.viewWidthMM / Measurement.unitConversionMap[widthUnit];
             const heightInUnits = this.viewHeightMM / Measurement.unitConversionMap[heightUnit];

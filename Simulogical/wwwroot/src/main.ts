@@ -2,6 +2,8 @@
 /// <reference path="./global.d.ts" />
 
 import * as Components from './components/components.js';
+import * as Application from './application/application.js';
+
 
 async function waitForInitialization() {
     window.callPost = async function () {
@@ -23,7 +25,7 @@ async function waitForInitialization() {
     }
 }
 
-class Application {
+class Program {
     [key: string]: any; // Add index signature
 
     constructor() {
@@ -54,9 +56,10 @@ class Application {
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForInitialization();
 
-    window.appProxy = new Application(); // Set global reference
+    window.appProxy = new Program(); // Set global reference
 
     Components.start();
+    Application.start();
 });
 
 window.registerDotNetObject = function (dotNetObject: any) {

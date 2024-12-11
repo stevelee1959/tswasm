@@ -1,10 +1,7 @@
 export class Ruler {
-    static drawRuler(ctx, pixelLength, // Length of the ruler in pixels
-    physicalLength, // Physical length in units
-    pixelsPerUnit, // Pixels per unit
-    vertical, scrollOffset, scale // scaling factor
-    ) {
-        const { firstPos, lastPos, minorStepPixels, graduationsPerMajorStep, majorStepUnits } = Ruler.calculateGraduations(pixelLength, physicalLength, pixelsPerUnit, scrollOffset, scale);
+    static drawRuler(ctx, pixelLength, pixelsPerUnit, vertical, scrollOffset, scale) {
+        const adjustedScale = Math.max(1, scale);
+        const { numberOfGraduations, minorStepPixels, graduationsPerMajorStep, majorStepUnits, firstPos } = Ruler.calculateGraduations(pixelLength * adjustedScale, pixelsPerUnit, scrollOffset * adjustedScale);
         // Create an offscreen canvas
         const offscreenCanvas = document.createElement('canvas');
         offscreenCanvas.width = ctx.canvas.width;
@@ -14,11 +11,10 @@ export class Ruler {
         offscreenCtx.font = '10px Arial';
         offscreenCtx.textAlign = 'center';
         offscreenCtx.textBaseline = 'middle';
-        let count = 0;
         let majorStepCount = 0;
-        let currentPos = firstPos;
-        while (currentPos <= lastPos) {
-            const isMajor = count % graduationsPerMajorStep === 0;
+        for (let i = 0; i <= numberOfGraduations; i++) {
+            const currentPos = firstPos + i * minorStepPixels;
+            const isMajor = i % graduationsPerMajorStep === 0;
             offscreenCtx.beginPath();
             if (isMajor) {
                 offscreenCtx.strokeStyle = 'black';
@@ -59,19 +55,15 @@ export class Ruler {
                 }
                 offscreenCtx.stroke();
             }
-            currentPos += minorStepPixels;
-            count++;
         }
         // Copy the offscreen canvas to the visible canvas
         ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
         ctx.drawImage(offscreenCanvas, 0, 0);
-        return lastPos - firstPos;
+        return pixelLength * adjustedScale;
     }
-    static calculateGraduations(pixelLength, physicalLength, pixelsPerUnit, scrollOffset, scale) {
+    static calculateGraduations(pixelLength, pixelsPerUnit, scrollOffset) {
         const idealGraduationSpacing = 25; // Ideal spacing in pixels between graduations
         const minGraduationSpacing = 10; // Minimum allowed spacing in pixels
-        // Adjust physical length based on scale
-        const adjustedPhysicalLength = physicalLength * scale;
         // Determine minor step in physical units
         let minorStepUnits = Ruler.calculateStepSize(idealGraduationSpacing / pixelsPerUnit);
         // Calculate minor step in pixels
@@ -84,15 +76,16 @@ export class Ruler {
         // Determine major step
         const graduationsPerMajorStep = 10;
         const majorStepUnits = minorStepUnits * graduationsPerMajorStep;
-        // Calculate the start and end positions
-        const firstPos = -scrollOffset * Math.max(1, scale);
-        const lastPos = (pixelLength - scrollOffset) * Math.max(1, scale);
+        // Calculate the number of graduations
+        const numberOfGraduations = Math.ceil(pixelLength / minorStepPixels);
+        // Calculate the start position
+        const firstPos = -scrollOffset;
         return {
-            firstPos,
-            lastPos,
+            numberOfGraduations,
             minorStepPixels,
             graduationsPerMajorStep,
-            majorStepUnits
+            majorStepUnits,
+            firstPos
         };
     }
     static calculateStepSize(step) {

@@ -1,11 +1,12 @@
+import '../shape/arc/arc.js';
+import '../shape/line/line.js';
+import '../shape/circle/circle.js';
+import '../shape/rect/rect.js';
+import '../shape/ellipse/ellipse.js';
+import '../shape/arc/arc.js';
+import '../shape/polygon/polygon.js';
 import { Viewport } from '../viewport/viewport.js';
-import { Rect } from '../shape/rect/rect.js';
-import { Circle } from '../shape/circle/circle.js';
-import { Bezier } from '../shape/bezier/bezier.js';
-import { Arc } from '../shape/arc/arc.js';
-import { Line } from '../shape/line/line.js';
-import { Ellipse } from '../shape/ellipse/ellipse.js';
-import { Polygon } from '../shape/polygon/polygon.js';
+import { BaseShape } from '../shape/baseshape/baseshape.js';
 export class Surface extends Viewport {
     constructor() {
         super();
@@ -46,7 +47,7 @@ export class Surface extends Viewport {
         this.addEventListeners();
     }
     notifyAllChildrenReady() {
-        this.shapes = Array.from(this.querySelectorAll('*')).filter(el => this.isShapeInstance(el));
+        this.shapes = Array.from(this.querySelectorAll('*')).filter(el => el instanceof BaseShape);
         this.drawShapes();
     }
     get contextMenu() {
@@ -101,22 +102,20 @@ export class Surface extends Viewport {
         this.offscreenCtx.scale(this.pixelsPerMM, this.pixelsPerMM);
         // Draw the shapes on the offscreen canvas
         this.shapes.forEach(shape => {
-            if (this.isShapeInstance(shape)) {
-                this.offscreenCtx.save();
-                this.offscreenCtx.translate(shape.mmX, shape.mmY);
-                if (shape.flipHorizontal) {
-                    this.offscreenCtx.scale(-1, 1);
-                }
-                if (shape.flipVertical) {
-                    this.offscreenCtx.scale(1, -1);
-                }
-                this.offscreenCtx.rotate(shape.rotate * Math.PI / 180);
-                this.offscreenCtx.translate(-shape.mmX, -shape.mmY);
-                this.beginDrawShape(this.offscreenCtx, shape);
-                //shape.updateShapes(this.offscreenCtx);
-                this.endDrawShape(this.offscreenCtx, shape);
-                this.offscreenCtx.restore();
+            this.offscreenCtx.save();
+            this.offscreenCtx.translate(shape.mmX, shape.mmY);
+            if (shape.flipHorizontal) {
+                this.offscreenCtx.scale(-1, 1);
             }
+            if (shape.flipVertical) {
+                this.offscreenCtx.scale(1, -1);
+            }
+            this.offscreenCtx.rotate(shape.rotate * Math.PI / 180);
+            this.offscreenCtx.translate(-shape.mmX, -shape.mmY);
+            this.beginDrawShape(this.offscreenCtx, shape);
+            shape.draw(this.offscreenCtx);
+            this.endDrawShape(this.offscreenCtx, shape);
+            this.offscreenCtx.restore();
         });
         this.offscreenCtx.restore();
         // Transfer the offscreen canvas to the onscreen canvas
@@ -130,9 +129,6 @@ export class Surface extends Viewport {
     }
     endDrawShape(ctx, shape) {
         // Stub function for ending drawing a shape 
-    }
-    isShapeInstance(el) {
-        return [Rect, Circle, Bezier, Arc, Line, Ellipse, Polygon].some(cls => el instanceof cls);
     }
     addEventListeners() {
         this.addEventListener('mousemove', this.handleEvent.bind(this));

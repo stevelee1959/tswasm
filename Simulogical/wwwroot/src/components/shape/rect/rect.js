@@ -1,6 +1,9 @@
 import { FilledShape } from '../filledshape/filledshape.js';
 import { Measurement } from '../../measurement/measurement.js';
 export class Rect extends FilledShape {
+    constructor() {
+        super();
+    }
     static get observedAttributes() {
         return [...FilledShape.observedAttributes, 'x', 'y', 'width', 'height'];
     }

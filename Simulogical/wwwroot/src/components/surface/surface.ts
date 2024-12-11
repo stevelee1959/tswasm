@@ -1,25 +1,26 @@
-﻿import { Viewport } from '../viewport/viewport.js';
+﻿import  '../shape/arc/arc.js';
+import  '../shape/line/line.js';
+import  '../shape/circle/circle.js';
+import '../shape/rect/rect.js';
+import  '../shape/ellipse/ellipse.js';
+import '../shape/arc/arc.js';
+import '../shape/polygon/polygon.js';
 
-import { Rect } from '../shape/rect/rect.js';
-import { Circle } from '../shape/circle/circle.js';
-import { Bezier } from '../shape/bezier/bezier.js';
-import { Arc } from '../shape/arc/arc.js';
-import { Line } from '../shape/line/line.js';
-import { Ellipse } from '../shape/ellipse/ellipse.js';
-import { Polygon } from '../shape/polygon/polygon.js';
 
-export type AnyShape = Rect | Circle | Bezier | Arc | Line | Ellipse | Polygon;
+import { Viewport } from '../viewport/viewport.js';
+import { BaseShape } from '../shape/baseshape/baseshape.js';
+
 
 export class Surface extends Viewport {
     public canvas: HTMLCanvasElement | null = null;
     public ctx: CanvasRenderingContext2D | null = null;
     private offscreenCanvas: HTMLCanvasElement | null = null;
     private offscreenCtx: CanvasRenderingContext2D | null = null;
-    private shapes: AnyShape[] | null = null;
+    private shapes: BaseShape[] | null = null;
     private isMouseDown: boolean = false;
     private lastMouseX: number = 0;
     private lastMouseY: number = 0;
-    private draggingShape: AnyShape | null = null;
+    private draggingShape: BaseShape | null = null;
     private _mmX: number = 0;
     private _mmY: number = 0;
 
@@ -58,7 +59,7 @@ export class Surface extends Viewport {
     }
 
     protected notifyAllChildrenReady(): void {
-        this.shapes = Array.from(this.querySelectorAll('*')).filter(el => this.isShapeInstance(el)) as AnyShape[];
+        this.shapes = Array.from(this.querySelectorAll('*')).filter(el => el instanceof BaseShape) as BaseShape[];
         this.drawShapes();
     }
 
@@ -75,7 +76,7 @@ export class Surface extends Viewport {
         }
     }
 
-    public addShape(shape: AnyShape): void {
+    public addShape(shape: BaseShape): void {
         if (!this.shapes) {
             this.shapes = [];
         }
@@ -83,7 +84,7 @@ export class Surface extends Viewport {
         this.drawShapes();
     }
 
-    public dropShape(shape: AnyShape): void {
+    public dropShape(shape: BaseShape): void {
         if (!this.shapes) {
             this.shapes = [];
         }
@@ -126,22 +127,25 @@ export class Surface extends Viewport {
 
         // Draw the shapes on the offscreen canvas
         this.shapes.forEach(shape => {
-            if (this.isShapeInstance(shape)) {
-                this.offscreenCtx.save();
-                this.offscreenCtx.translate(shape.mmX, shape.mmY);
-                if (shape.flipHorizontal) {
-                    this.offscreenCtx.scale(-1, 1);
-                }
-                if (shape.flipVertical) {
-                    this.offscreenCtx.scale(1, -1);
-                }
-                this.offscreenCtx.rotate(shape.rotate * Math.PI / 180);
-                this.offscreenCtx.translate(-shape.mmX, -shape.mmY);
-                this.beginDrawShape(this.offscreenCtx, shape);
-                //shape.updateShapes(this.offscreenCtx);
-                this.endDrawShape(this.offscreenCtx, shape);
-                this.offscreenCtx.restore();
+            this.offscreenCtx.save();
+            this.offscreenCtx.translate(shape.mmX, shape.mmY);
+
+            if (shape.flipHorizontal) {
+                this.offscreenCtx.scale(-1, 1);
             }
+
+            if (shape.flipVertical) {
+                this.offscreenCtx.scale(1, -1);
+            }
+
+            this.offscreenCtx.rotate(shape.rotate * Math.PI / 180);
+            this.offscreenCtx.translate(-shape.mmX, -shape.mmY);
+            this.beginDrawShape(this.offscreenCtx, shape);
+
+            shape.draw(this.offscreenCtx);
+
+            this.endDrawShape(this.offscreenCtx, shape);
+            this.offscreenCtx.restore();
         });
 
         this.offscreenCtx.restore();
@@ -153,16 +157,12 @@ export class Surface extends Viewport {
         this.ctx.drawImage(this.offscreenCanvas, 0, 0, viewWidth, viewHeight);
     }
 
-    protected beginDrawShape(ctx: CanvasRenderingContext2D, shape: AnyShape): void {
+    protected beginDrawShape(ctx: CanvasRenderingContext2D, shape: BaseShape): void {
         // Stub function for beginning to draw a shape
     }
 
-    protected endDrawShape(ctx: CanvasRenderingContext2D, shape: AnyShape): void {
+    protected endDrawShape(ctx: CanvasRenderingContext2D, shape: BaseShape): void {
         // Stub function for ending drawing a shape 
-    }
-
-    private isShapeInstance(el: any): el is AnyShape {
-        return [Rect, Circle, Bezier, Arc, Line, Ellipse, Polygon].some(cls => el instanceof cls);
     }
 
     protected addEventListeners() {
@@ -200,7 +200,7 @@ export class Surface extends Viewport {
 
         const mouseX = event.offsetX - this.viewOffsetX;
         const mouseY = event.offsetY - this.viewOffsetY;
-        let hoveredShape: AnyShape | null = null;
+        let hoveredShape: BaseShape | null = null;
 
         this.shapes.forEach(shape => {
             this.offscreenCtx.save();
@@ -292,7 +292,7 @@ export class Surface extends Viewport {
         }
     }
 
-    protected shapeMove(shape: AnyShape): void {
+    protected shapeMove(shape: BaseShape): void {
         this.dispatchEvent(new CustomEvent('shapemove', {
             detail: {
                 mmX: this._mmX,
@@ -302,7 +302,7 @@ export class Surface extends Viewport {
         }));
     }
 
-    protected shapeRelease(shape: AnyShape): void {
+    protected shapeRelease(shape: BaseShape): void {
         this.dispatchEvent(new CustomEvent('shaperelease', {
             detail: {
                 mmX: this._mmX,
@@ -312,7 +312,7 @@ export class Surface extends Viewport {
         }));
     }
 
-    protected shapeGrab(shape: AnyShape): void {
+    protected shapeGrab(shape: BaseShape): void {
         this.dispatchEvent(new CustomEvent('shapegrab', {
             detail: {
                 mmX: this._mmX,
