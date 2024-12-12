@@ -1,7 +1,4 @@
-﻿// scripts/application/ui/Track/TrackControl.ts
-
-
-import { TrackPart } from '../../part/track/trackpart.js';
+﻿import { TrackPart } from '../../part/track/trackpart.js';
 import { StraightPart } from '../../part/track/straightpart.js';
 import { CurvedPart } from '../../part/track/curvedpart.js';
 import { Application } from '../../application.js';
@@ -11,6 +8,9 @@ import { Curve } from '../../layout/track/curve.js';
 import { Layout } from '../../layout/layout.js';
 import { BaseShape } from '../../../components/shape/baseshape/baseshape.js';
 import { Measurement } from '../../../components/measurement/measurement.js';
+import { StraightRenderer } from './renderer/straightrenderer.js';
+import { CurveRenderer } from './renderer/curverenderer.js';
+import { Renderer } from '../renderer.js';
 
 export class TrackControl extends BaseShape {
     private _manufacturer: string = '';
@@ -18,9 +18,13 @@ export class TrackControl extends BaseShape {
     private _range: string = '';
     private _track: Track | null = null;
     private layout: Layout;
+    private renderers: Map<Function, Renderer>;
 
     constructor() {
         super();
+        this.renderers = new Map();
+        this.renderers.set(Straight, new StraightRenderer());
+        this.renderers.set(Curve, new CurveRenderer());
     }
 
     protected onComponentLoaded() { // override does nothing on purpose to stop the track shape loading twice.
@@ -191,6 +195,12 @@ export class TrackControl extends BaseShape {
     }
 
     protected render() {
+        if (this.ctx && this.track) {
+            const renderer = this.renderers.get(this.track.constructor);
+            if (renderer) {
+                renderer.render(this.ctx, this.track);
+            }
+        }
     }
 }
 

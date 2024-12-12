@@ -1,7 +1,7 @@
 ﻿import { Straight } from "../../../layout/track/straight";
-import { IRenderer } from "../../irenderer";
+import { Renderer } from "../../renderer";
 
-export class StraightRenderer implements IRenderer {
+export class StraightRenderer implements Renderer {
 
     render(ctx: CanvasRenderingContext2D, track: Straight) {
 
