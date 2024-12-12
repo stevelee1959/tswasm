@@ -25,7 +25,7 @@ async function waitForInitialization() {
     }
 }
 
-class Program {
+class Main {
     [key: string]: any; // Add index signature
 
     constructor() {
@@ -56,7 +56,7 @@ class Program {
 document.addEventListener('DOMContentLoaded', async () => {
     await waitForInitialization();
 
-    window.appProxy = new Program(); // Set global reference
+    window.appProxy = new Main(); // Set global reference
 
     Components.start();
     Application.start();
