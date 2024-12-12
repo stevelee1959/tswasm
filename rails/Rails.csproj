@@ -4,10 +4,6 @@
     <TypeScriptTarget>ES2020</TypeScriptTarget>
   </PropertyGroup>
 
-  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <TypeScriptTarget>ES2020</TypeScriptTarget>
-  </PropertyGroup>
-
   <PropertyGroup>
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -24,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Simulogical.Wasm\Simulogical.Wasm.csproj" />
+    <ProjectReference Include="..\rails.wasm\Rails.Wasm.csproj" />
   </ItemGroup>
 
 </Project>

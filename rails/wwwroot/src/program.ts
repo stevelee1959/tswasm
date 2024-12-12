@@ -7,7 +7,7 @@ import * as Application from './application/application.js';
 
 async function waitForInitialization() {
     window.callPost = async function () {
-        const result = await DotNet.invokeMethodAsync('Simulogical.Wasm', 'Ready');
+        const result = await DotNet.invokeMethodAsync('Rails.Wasm', 'Ready');
         console.log(result);
         return result;
     }

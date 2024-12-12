@@ -1,7 +1,7 @@
 ﻿using Microsoft.JSInterop;
 using System.Reflection;
 
-namespace Simulogical.Wasm
+namespace Rails.Wasm
 {
     public static class Post
     {
