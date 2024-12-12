@@ -3,6 +3,7 @@ import './default/default.js';
 import './viewport/viewport.js';
 import './trackbar/trackbar.js';
 import './surface/surface.js';
+import './dropdown/dropdown.js';
 import './contextmenu/contextmenu.js';
 
 import { TrackBar } from './trackbar/trackbar.js';

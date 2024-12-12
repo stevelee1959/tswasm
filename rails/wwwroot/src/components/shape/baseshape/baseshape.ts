@@ -11,12 +11,12 @@ export abstract class BaseShape extends BaseComponent {
         return ['rotate', 'transform', 'selected', 'stroke', 'stroke-width', 'stroke-dasharray', 'flip-horizontal', 'flip-vertical'];
     }
 
-    connectedCallback() {
+    protected connectedCallback() {
         super.connectedCallback();
         this.updateFromCSS();
     }
 
-    attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    protected attributeChangedCallback(name: string, oldValue: string, newValue: string) {
         if (oldValue !== newValue && this.ctx) {
             this.draw(this.ctx);
         }
