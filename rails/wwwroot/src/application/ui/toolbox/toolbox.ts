@@ -84,8 +84,8 @@ export class Toolbox extends BaseComponent {
 
                 const icon = document.createElement('img');
                 icon.src = track.icon;
-                icon.width = 64;
-                icon.height = 64;
+                icon.width = 75
+                icon.height = 30
 
                 const text = document.createElement('div');
                 text.className = 'toolbox-text';

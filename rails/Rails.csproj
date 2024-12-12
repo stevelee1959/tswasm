@@ -23,4 +23,8 @@
     <ProjectReference Include="..\rails.wasm\Rails.Wasm.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\src\application\manufacturer\hornby\icon\" />
+  </ItemGroup>
+
 </Project>
