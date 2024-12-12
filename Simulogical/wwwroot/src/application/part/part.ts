@@ -1,6 +1,6 @@
 ﻿// wwwroot/scripts/application/part/Part.ts
 
-import { PartKey, PartType } from './partKey.js';
+import { PartKey, PartType } from './partkey.js';
 import { Manufacturer } from '../manufacturer/manufacturer.js';
 import { Range } from '../range/range.js';
 

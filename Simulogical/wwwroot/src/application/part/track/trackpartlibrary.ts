@@ -1,6 +1,6 @@
 ﻿// wwwroot/application/track/TrackLibrary.ts
 
-import { TrackPart } from './trackPart.js';
+import { TrackPart } from './trackpart.js';
 import { Scale } from '../../scale/scale.js';
 
 export class TrackPartLibrary {

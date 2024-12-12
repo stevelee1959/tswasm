@@ -1,10 +1,10 @@
 ﻿// scripts/application/part/track/TrackPart.ts
 
 import { Part } from '../part.js';
-import { RailPart } from './rail/railPart.js';
+import { RailPart } from './rail/railpart.js';
 import { Manufacturer } from '../../manufacturer/manufacturer.js';
 import { Range } from '../../range/range.js';
-import { PartType } from '../partKey.js';
+import { PartType } from '../partkey.js';
 
 export abstract class TrackPart extends Part {
     rails: RailPart[];
