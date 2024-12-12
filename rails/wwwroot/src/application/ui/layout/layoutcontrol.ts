@@ -23,6 +23,10 @@ export class LayoutControl extends Surface {
         return [...Surface.observedAttributes, 'accuracy', 'proximity'];
     }
 
+    static getBasePath(): string {
+        return 'src/application/ui/layout';
+    }
+
     get accuracy(): number {
         return Number(this.getAttribute('accuracy')) || LayoutControl.defaultAccuracy;
     }
@@ -54,7 +58,7 @@ export class LayoutControl extends Surface {
                 if (trackPart) {
                     const trackControl = document.createElement('rails-track') as TrackControl; // Create a new TrackControl element
                     this.appendChild(trackControl); // Append the TrackControl as a child of LayoutControl
-                    trackControl.track = trackControl.createTrack(trackControl, this.layout, trackPart, this.mmX, this.mmY, 0, 0, 0);
+                    trackControl.track = trackControl.createTrack(this.layout, trackPart, this.mmX, this.mmY, 0, 0, 0);
                     this.dropShape(trackControl as BaseShape);
                     if (trackControl.track) {
                         this.layout.add(trackControl.track);

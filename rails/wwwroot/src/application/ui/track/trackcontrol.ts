@@ -30,6 +30,10 @@ export class TrackControl extends BaseShape {
         return [...BaseShape.observedAttributes, 'cx', 'cy', 'manufacturer', 'code', 'range'];
     }
 
+    static getBasePath(): string {
+        return 'src/application/ui/track';
+    }
+
     get centerX(): number {
         if (!this._centerX) {
             this._centerX = Measurement.toMM(this.cx);
@@ -148,7 +152,7 @@ export class TrackControl extends BaseShape {
             if (range) {
                 const trackPart = range.trackLibrary.getTrack(this._code);
                 if (trackPart) {
-                    this._track = this.createTrack(this, this.layout, trackPart, this.centerX, this.centerY, 0, 0, 0);
+                    this._track = this.createTrack(this.layout, trackPart, this.centerX, this.centerY, 0, 0, 0);
                     if (this._track) {
                         this.id = this._track.id;
                     }
@@ -157,14 +161,14 @@ export class TrackControl extends BaseShape {
         }
     }
 
-    createTrack(owner: TrackControl, layout: Layout, trackPart: TrackPart, x: number, y: number, rotation: number, gradient: number, elevation: number): Track | null {
+    createTrack(layout: Layout, trackPart: TrackPart, x: number, y: number, rotation: number, gradient: number, elevation: number): Track | null {
         this.layout = layout;
 
         let track: Track | null = null;
         if (trackPart instanceof StraightPart) {
-            track = new Straight(owner, layout, trackPart, x, y, rotation, gradient, elevation);
+            track = new Straight(this, layout, trackPart, x, y, rotation, gradient, elevation);
         } else if (trackPart instanceof CurvedPart) {
-            track = new Curve(owner, layout, trackPart, x, y, rotation, gradient, elevation);
+            track = new Curve(this, layout, trackPart, x, y, rotation, gradient, elevation);
         }
         if (track) {
             this.id = track.id;
