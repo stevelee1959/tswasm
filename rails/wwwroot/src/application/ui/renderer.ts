@@ -1,5 +1,6 @@
 ﻿import { Item } from '../layout/item.js';
 
 export interface Renderer {
-    render(ctx: CanvasRenderingContext2D, item:Item): void
+    draw(ctx: CanvasRenderingContext2D, item: Item): void;
+    pointInItem(ctx: CanvasRenderingContext2D, item: Item, x: number, y: number): boolean;
 }

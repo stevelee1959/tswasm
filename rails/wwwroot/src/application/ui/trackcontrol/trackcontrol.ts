@@ -194,13 +194,31 @@ export class TrackControl extends BaseShape {
         }
     }
 
-    protected render() {
+    protected render():void {
         if (this.ctx && this.track) {
             const renderer = this.renderers.get(this.track.constructor);
             if (renderer) {
-                renderer.render(this.ctx, this.track);
+                renderer.draw(this.ctx, this.track);
             }
         }
+    }
+
+    isPointInShape(ctx: CanvasRenderingContext2D, x: number, y: number): boolean {
+        let result = false;
+
+        if (this.ctx && this.track) {
+            const renderer = this.renderers.get(this.track.constructor);
+            if (renderer) {
+                result = renderer.pointInItem(this.ctx, this.track, x, y);
+            }
+        }
+        return result;
+    }
+
+    protected beginDraw(ctx: CanvasRenderingContext2D):void {
+    }
+
+    protected endDraw(ctx: CanvasRenderingContext2D): void {
     }
 }
 

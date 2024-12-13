@@ -162,7 +162,7 @@ export abstract class BaseShape extends BaseComponent {
         this.endDraw(ctx);
     }
 
-    private beginDraw(ctx: CanvasRenderingContext2D): void {
+    protected beginDraw(ctx: CanvasRenderingContext2D): void {
         ctx.save();
 
         this.setStrokeStyle(ctx);
@@ -172,7 +172,7 @@ export abstract class BaseShape extends BaseComponent {
         ctx.beginPath();
     }
 
-    private endDraw(ctx: CanvasRenderingContext2D): void {
+    protected endDraw(ctx: CanvasRenderingContext2D): void {
         this.applyStroke(ctx);
         this.applyFill(ctx);
 
