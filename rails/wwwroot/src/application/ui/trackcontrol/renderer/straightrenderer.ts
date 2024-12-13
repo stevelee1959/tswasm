@@ -31,26 +31,26 @@ export class StraightRenderer implements Renderer {
         const totalSleeperWidth = numberOfSleepers * sleeperWidth + (numberOfSleepers - 1) * sleeperGap;
         const offset = (trackLength - totalSleeperWidth) / 2 + sleeperWidth / 2;
 
-        const testInShape = x & y;
 
-        ctx.beginPath();
+
+        if (x & y) {
+            ctx.beginPath();
+            ctx.rect(track.x - halfLength, track.y - halfRailWidth - distanceBetweenRails / 2, track.part.rails[0].length, railWidth + distanceBetweenRails);
+            if (ctx.isPointInPath(x, y)) {
+                return true;
+            }
+        }
 
         // Draw the sleepers using lines
         ctx.lineWidth = sleeperWidth;
         ctx.strokeStyle = sleeperColor; // Brown color for sleepers
 
         for (let i = 0; i < numberOfSleepers; i++) {
+            ctx.beginPath();
             const sleeperX = track.x - halfLength + offset + i * (sleeperWidth + sleeperGap);
             ctx.moveTo(sleeperX, track.y - sleeperLength / 2);
             ctx.lineTo(sleeperX, track.y + sleeperLength / 2);
-
-            if (testInShape) {
-                if (ctx.isPointInPath(x, y)) {
-                    return true;
-                }
-            } else {
-                ctx.stroke();
-            }
+            ctx.stroke();
         }
 
         ctx.lineWidth = railWidth;
@@ -58,38 +58,22 @@ export class StraightRenderer implements Renderer {
         ctx.strokeStyle = railColor;
 
         // Draw the inner rail
-//        ctx.beginPath();
+        ctx.beginPath();
         ctx.moveTo(track.x - halfLength, innerRailY);
         ctx.lineTo(track.x + halfLength, innerRailY);
-
-        if (testInShape) {
-            if (ctx.isPointInPath(x, y, )) {
-                return true;
-            }
-        } else {
-            ctx.stroke();
-        }
+        ctx.stroke();
 
         // Draw the outer rail
-  //      ctx.beginPath();
+        ctx.beginPath();
         ctx.moveTo(track.x - halfLength, outerRailY);
         ctx.lineTo(track.x + halfLength, outerRailY);
-
-        if (testInShape) {
-            if (ctx.isPointInPath(x, y)) {
-                return true;
-            } else {
-                return false;
-            }
-        } else {
-            ctx.stroke();
-        }
+        ctx.stroke();
 
         ctx.lineWidth /= 2;
         ctx.strokeStyle = bevelColor;
 
         // Draw bevelled edges for the inner rail
-    //    ctx.beginPath();
+        ctx.beginPath();
         ctx.moveTo(track.x - halfLength, innerRailY - halfRailWidth);
         ctx.lineTo(track.x + halfLength, innerRailY - halfRailWidth);
         ctx.moveTo(track.x - halfLength, innerRailY + halfRailWidth);
@@ -97,7 +81,7 @@ export class StraightRenderer implements Renderer {
         ctx.stroke();
 
         // Draw bevelled edges for the outer rail
-//        ctx.beginPath();
+        ctx.beginPath();
         ctx.moveTo(track.x - halfLength, outerRailY - halfRailWidth);
         ctx.lineTo(track.x + halfLength, outerRailY - halfRailWidth);
         ctx.moveTo(track.x - halfLength, outerRailY + halfRailWidth);
