@@ -1,7 +1,7 @@
 ﻿// scripts/application/layout/Layout.ts
 
 import { Item } from './item.js';
-import { LayoutControl } from '../ui/layout/layoutcontrol.js';
+import { LayoutControl } from '../ui/layoutcontrol/layoutcontrol.js';
 import { Connection, ConnectionState, ConnectionType } from './state/connection.js';
 import { Straight } from './track/straight.js';
 import { Curve } from './track/curve.js';

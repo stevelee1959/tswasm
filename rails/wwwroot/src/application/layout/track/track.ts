@@ -2,7 +2,7 @@
 
 import { Rail } from './rail/rail.js';
 import { Layout } from '../layout.js';
-import { TrackControl } from '../../ui/track/trackcontrol.js';
+import { TrackControl } from '../../ui/trackcontrol/trackcontrol.js';
 import { TrackPart } from '../../part/track/trackpart.js';
 
 export interface Track {

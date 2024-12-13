@@ -100,7 +100,7 @@ export class Toolbox extends BaseComponent {
     }
 
     private handleDragStart(event: DragEvent) {
-        const target = event.target as ToolboxCellElement;
+        const target = (event.target as HTMLElement).parentElement as ToolboxCellElement;
         if (target.trackPiece) {
             const partKey = new PartKey(PartType.Track, target.trackPiece.manufacturer.name, target.trackPiece.range.name, target.trackPiece.code); // Create a PartKey object from the TrackPiece
             event.dataTransfer?.setData('application/json', JSON.stringify(partKey));

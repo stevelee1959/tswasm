@@ -1,5 +1,5 @@
-﻿import './ui/track/trackcontrol.js';
-import './ui/layout/layoutcontrol.js';
+﻿import './ui/trackcontrol/trackcontrol.js';
+import './ui/layoutcontrol/layoutcontrol.js';
 import './ui/toolbox/toolbox.js';
 import './ui/dropdown/manufacturerdropdown.js';
 

@@ -35,7 +35,7 @@ export class TrackControl extends BaseShape {
     }
 
     static getBasePath(): string {
-        return 'src/application/ui/track';
+        return 'src/application/ui';
     }
 
     get centerX(): number {

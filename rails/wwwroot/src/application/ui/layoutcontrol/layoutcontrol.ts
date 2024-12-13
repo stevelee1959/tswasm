@@ -2,7 +2,7 @@
 import { PartKey, PartType } from '../../part/partkey.js';
 import { TrackPart } from '../../part/track/trackpart.js';
 import { Application } from '../../application.js';
-import { TrackControl } from '../track/trackcontrol.js';
+import { TrackControl } from '../trackcontrol/trackcontrol.js';
 import { Layout } from '../../layout/layout.js';
 import { Connection, ConnectionType, ConnectionState } from '../../layout/state/connection.js';
 import { isTrack } from '../../layout/track/track.js';
@@ -24,7 +24,7 @@ export class LayoutControl extends Surface {
     }
 
     static getBasePath(): string {
-        return 'src/application/ui/layout';
+        return 'src/application/ui';
     }
 
     get accuracy(): number {

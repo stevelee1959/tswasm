@@ -10,7 +10,7 @@ import { CurvedRail } from './rail/curvedrail.js';
 import { Track } from './track.js';
 import { RailType } from '../../part/track/rail/railpart.js';
 import { Layout } from '../layout.js';
-import { TrackControl } from '../../ui/track/trackcontrol.js';
+import { TrackControl } from '../../ui/trackcontrol/trackcontrol.js';
 import { Polarity } from '../state/connection.js';
 
 export class Curve extends Accuracy(Elevation(Slope(Angle(Position(CurvedPart))))) implements Track {
