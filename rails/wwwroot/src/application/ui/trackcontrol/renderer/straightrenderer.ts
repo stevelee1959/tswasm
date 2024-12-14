@@ -4,10 +4,6 @@ import { Renderer } from "../../renderer";
 export class StraightRenderer implements Renderer {
 
     draw(ctx: CanvasRenderingContext2D, track: Straight): void {
-        this.render(ctx, track, undefined, undefined);
-    }
-
-    private render(ctx: CanvasRenderingContext2D, track: Straight, x:number, y:number): boolean {
         const halfLength = track.part.rails[0].length / 2;
         const railWidth = track.part.range.scale.railWidth;
         const halfRailWidth = railWidth / 2;
@@ -30,16 +26,6 @@ export class StraightRenderer implements Renderer {
         const numberOfSleepers = Math.floor((trackLength + sleeperGap) / (sleeperWidth + sleeperGap));
         const totalSleeperWidth = numberOfSleepers * sleeperWidth + (numberOfSleepers - 1) * sleeperGap;
         const offset = (trackLength - totalSleeperWidth) / 2 + sleeperWidth / 2;
-
-
-
-        if (x & y) {
-            ctx.beginPath();
-            ctx.rect(track.x - halfLength, track.y - halfRailWidth - distanceBetweenRails / 2, track.part.rails[0].length, railWidth + distanceBetweenRails);
-            if (ctx.isPointInPath(x, y)) {
-                return true;
-            }
-        }
 
         // Draw the sleepers using lines
         ctx.lineWidth = sleeperWidth;
@@ -87,12 +73,17 @@ export class StraightRenderer implements Renderer {
         ctx.moveTo(track.x - halfLength, outerRailY + halfRailWidth);
         ctx.lineTo(track.x + halfLength, outerRailY + halfRailWidth);
         ctx.stroke();
-
-        return false;
     }
 
     pointInItem(ctx: CanvasRenderingContext2D, track: Straight, x: number, y: number): boolean {
-        return this.render(ctx, track, x, y);
+        const halfLength = track.part.rails[0].length / 2;
+        const halfDistanceBetweenRails = track.part.range.scale.distanceBetweenRails;
+
+        ctx.beginPath();
+        ctx.rect(track.x - halfLength, track.y - halfDistanceBetweenRails / 2, track.part.rails[0].length, track.part.range.scale.distanceBetweenRails);
+        if (ctx.isPointInPath(x, y)) {
+            return true;
+        }
     }
 }
 
