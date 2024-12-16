@@ -172,7 +172,10 @@ export class TrackControl extends BaseShape {
         if (trackPart instanceof StraightPart) {
             track = new Straight(this, layout, trackPart, x, y, rotation, gradient, elevation);
         } else if (trackPart instanceof CurvedPart) {
-            track = new Curve(this, layout, trackPart, x, y, rotation, gradient, elevation);
+            const angleInRadians = (rotation + trackPart.angle / 2) * (Math.PI / 180);
+            const adjustedX = x - trackPart.radius * Math.cos(angleInRadians);
+            const adjustedY = y - trackPart.radius * Math.sin(angleInRadians);
+            track = new Curve(this, layout, trackPart, adjustedX, adjustedY, rotation, gradient, elevation);
         }
         if (track) {
             this.id = track.id;

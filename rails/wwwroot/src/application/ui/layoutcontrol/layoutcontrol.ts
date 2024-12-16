@@ -7,6 +7,10 @@ import { Layout } from '../../layout/layout.js';
 import { Connection, ConnectionType, ConnectionState } from '../../layout/state/connection.js';
 import { isTrack } from '../../layout/track/track.js';
 import { BaseShape } from '../../../components/shape/baseshape/baseshape.js';
+import { Curve } from '../../layout/track/curve.js';
+import { Straight } from '../../layout/track/straight.js';
+import { CurvedPart } from '../../part/track/curvedpart.js';
+import { StraightPart } from '../../part/track/straightpart.js';
 
 export class LayoutControl extends Surface {
     protected layout: Layout;
@@ -73,8 +77,15 @@ export class LayoutControl extends Surface {
     protected shapeMove(shape: BaseShape) {
         if (shape instanceof HTMLElement && shape.tagName === 'RAILS-TRACK' && (shape as TrackControl).track) {
             const trackControl = shape as TrackControl;
-            trackControl.track.x = trackControl.centerX;
-            trackControl.track.y = trackControl.centerY;
+
+            if (trackControl.track instanceof StraightPart) {
+                trackControl.track.x = trackControl.centerX;
+                trackControl.track.y = trackControl.centerY;
+            } else if (trackControl.track instanceof CurvedPart) {
+                const angleInRadians = (trackControl.track.rotation + trackControl.track.angle / 2) * (Math.PI / 180);
+                trackControl.track.x = trackControl.centerX - trackControl.track.radius * Math.cos(angleInRadians);
+                trackControl.track.y = trackControl.centerY - trackControl.track.radius * Math.sin(angleInRadians);
+            }
 
             // Check for intersections
             const connections: Connection[] = [];

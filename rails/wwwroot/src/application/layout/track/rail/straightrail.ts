@@ -25,7 +25,8 @@ export class StraightRail extends Connections(Elevation(StraightRailPart)) {
     }
 
     updateConnections() {
-        const length = this.part.length;
+        const halfLength = this.part.length / 2;
+        const halfWidth = this.owner.part.range.scale.distanceBetweenRails / 2;
         const gradientRadians = this.owner.gradient * (Math.PI / 180);
 
         const midpointElevation = this.owner.elevation;
@@ -33,20 +34,22 @@ export class StraightRail extends Connections(Elevation(StraightRailPart)) {
         const dz = (length / 2) * Math.tan(gradientRadians);
 
         // Source coordinates
-        let sourceX = this.owner.x;
+        let sourceX = this.owner.x - halfLength;
         let sourceY = this.owner.y;
         const sourceElevation = midpointElevation - dz;
 
         // Sink coordinates
-        let sinkX = sourceX + length;
+        let sinkX = this.owner.x + halfLength;
         let sinkY = sourceY;
         const sinkElevation = midpointElevation + dz;
 
         // Adjust Y coordinates based on RailType
         if (this.type === RailType.Inner) {
-            const adjustment = this.owner.part.range.scale.distanceBetweenRails;
-            sourceY += adjustment;
-            sinkY += adjustment;
+            sourceY += halfWidth;
+            sinkY += halfWidth;
+        } else {
+            sourceY -= halfWidth;
+            sinkY -= halfWidth;
         }
 
         if (!this.source) {
