@@ -56,16 +56,16 @@ export class Layout {
                         const centerX = proposedTrack.owner.centerX - proposedTrack.radius * Math.cos(angleInRadians);
                         const centerY = proposedTrack.owner.centerY - proposedTrack.radius * Math.sin(angleInRadians);
                         
-                        const rotatedAngleRad = (0) * Math.PI / 180;
+                        const rotatedAngleRad = (-90) * Math.PI / 180;
                         const newX = centerX + proposedTrack.radius * Math.cos(rotatedAngleRad);
                         const newY = centerY + proposedTrack.radius * Math.sin(rotatedAngleRad);
 
-                        const movX = newX - orgX;
+                        const movX = orgX - newX;
                         const movY = newY - orgY;
 
 
-                        proposedTrack.x += dx + movX;
-                        proposedTrack.y += dy + movY;
+                        proposedTrack.x += dx + movY;
+                        proposedTrack.y += dy + movX;
                         proposedTrack.owner.rotate = -90;
                     }
                     else {
