@@ -48,8 +48,8 @@ export class Layout {
                 if (target.type === ConnectionType.Sink && proposed.type === ConnectionType.Source) {
                     // Apply delta to proposed owner's rail's owner track's x & y
                     if (isCurve) {
-                        proposedTrack.x += (dx + proposedTrack.radius);
-                        proposedTrack.y += (dy - proposedTrack.radius);
+                        proposedTrack.x += dx;// + 125;
+                        proposedTrack.y += dy;// + 175;
                         proposedTrack.owner.rotate = -90;
                     }
                     else {
