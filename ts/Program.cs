@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.JSInterop;
-using Pulse.Wasm;
+using TSWASM.Wasm;
 
-namespace Pulse
+namespace TSWASM
 {
     public class Program
     {

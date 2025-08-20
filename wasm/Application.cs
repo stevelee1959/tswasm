@@ -1,7 +1,7 @@
 ﻿using Microsoft.JSInterop;
 using System.Reflection;
 
-namespace Pulse.Wasm
+namespace TSWASM.Wasm
 {
     public static class Post
     {

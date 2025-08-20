@@ -3,9 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.13.35507.96
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pulse", "pulse\Pulse.csproj", "{F59A92F2-0FBF-493A-92B9-4872C9516F81}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WASM", "wasm\WASM.csproj", "{B1FF16FF-D90C-4FD7-9C79-7B7B7ACEAA35}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Pulse.Wasm", "pulse.wasm\Pulse.Wasm.csproj", "{B1FF16FF-D90C-4FD7-9C79-7B7B7ACEAA35}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TS", "ts\TS.csproj", "{E8589CE4-448F-41B2-A101-0ECF1C049D76}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -13,14 +13,14 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{F59A92F2-0FBF-493A-92B9-4872C9516F81}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F59A92F2-0FBF-493A-92B9-4872C9516F81}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F59A92F2-0FBF-493A-92B9-4872C9516F81}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F59A92F2-0FBF-493A-92B9-4872C9516F81}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B1FF16FF-D90C-4FD7-9C79-7B7B7ACEAA35}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B1FF16FF-D90C-4FD7-9C79-7B7B7ACEAA35}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B1FF16FF-D90C-4FD7-9C79-7B7B7ACEAA35}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B1FF16FF-D90C-4FD7-9C79-7B7B7ACEAA35}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8589CE4-448F-41B2-A101-0ECF1C049D76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8589CE4-448F-41B2-A101-0ECF1C049D76}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8589CE4-448F-41B2-A101-0ECF1C049D76}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8589CE4-448F-41B2-A101-0ECF1C049D76}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
