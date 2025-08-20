@@ -16,18 +16,16 @@ namespace Pulse.Wasm
     {
         private static IJSRuntime JSRuntime { get; set; }
 
-        private string _property1;
-
         private bool IgnorePropertyChanged { get; set; }
 
         public string Property1
         {
-            get => _property1;
+            get => field;
             set
             {
-                if (_property1 != value)
+                if (field != value)
                 {
-                    _property1 = value;
+                    field = value;
                     NotifyPropertyChanged(nameof(Property1), value);
                 }
             }

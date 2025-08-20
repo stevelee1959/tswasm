@@ -57,6 +57,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     window.appProxy = new Main(); // Set global reference
 
+    await window.appProxy.syncProperty('Property1'); // Sync initial value of Property1
+
+    const result2 = await window.appProxy.Method1();
+    console.log(result2);
+    const result3 = await window.appProxy.Method2();
+    console.log(result3);
+
+    window.appProxy.Property1 = "blah";
+
     Application.start();
 });
 
